@@ -16,6 +16,8 @@ The live local trial evaluated 160 BBEH prompts with Qwen2.5-Instruct 1.5B as th
 
 Routing reduced median endpoint latency by **12.25%** and used **1.24% more tokens**. The routers lost one reference success, and neither improved on the other. The frozen trial returned `retain_incumbent`. See the task breakdown, scope, and separate offline comparisons in [results.md](results.md).
 
+A retrospective replay of the same Qwen receipts gives **9.0625% expected accuracy** for uniform random routing at 80 alternate calls and a **9.375% hindsight oracle ceiling**. The paired accuracy difference has a bootstrap 95% interval of **[−1.875, 0] pp** and exact McNemar **p = 1.00**. A development-trained token penalty saved 250 tokens versus the frozen routers while retaining 93.33% of reference accuracy. Total usage remained 1.06% above always-reference. [Replay results and methods](results.md#retrospective-replay-of-the-qwen-receipts)
+
 ## Quickstart
 
 Use Python 3.12 with the dependencies in [requirements.txt](requirements.txt).
@@ -38,6 +40,22 @@ python prospective-trial/local_trial.py
 ```
 
 The dry run verifies inputs and prints the request and token ceilings. The live command runs development, pilot and evaluation with a cap of 760 localhost generations and $0 API spend. It saves the evaluation lock before issuing evaluation requests. Results, the cost ledger, and per-call receipts go to `research/data/bbeh/local-trial-20261222/`. The same command resumes from completed calls and stops for reconciliation if a reservation lacks a terminal receipt.
+
+**Replay the Qwen receipts**
+
+```sh
+python prospective-trial/bbeh_replay.py
+```
+
+Use the completed local run and the pinned BBEH source inputs. [Aggregate report](prospective-trial/bbeh-replay-results.json)
+
+**Plan a future Gemini trial**
+
+```sh
+python prospective-trial/gemini_trial.py /path/to/manifests/prompts.csv --dry-run
+```
+
+The local estimate uses published Pro and Flash text rates, caps all reserved attempts, and includes reasoning tokens. Execution requires a separately approved microdollar cap and the expected provider model versions. [Gemini preparation and receipts](prospective-trial/README.md#prepare-a-gemini-proflash-collection)
 
 ## Architecture
 

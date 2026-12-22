@@ -26,6 +26,23 @@ python prospective-trial/local_trial.py
 
 The launcher verifies the packaged cohort and pinned assets. It uses a fixed run directory, loopback-only generation, durable request reservations and zero retries. The cap is 760 generations with a maximum 3,112,960 combined tokens and $0 in API charges. It fits the rankers on development outcomes, records pilot assignments before pilot collection, and locks evaluation assignments before evaluation generation. It produces paired receipts and grades, a per-prompt local API ledger, and a comparative report. An unresolved reservation halts resume without resending that request. [Local trial results](../results.md)
 
+## Prepare a Gemini Pro/Flash collection
+
+The collector uses Gemini Developer API text requests to `gemini-3.1-pro-preview` and `gemini-3.8-flash`. Start with a disjoint pilot manifest with columns `prompt_id,task,prompt` and one unique ID per row. Include the answer-format instruction in `prompt` and keep grading targets in a separate local file. Freeze source and grading rules separately from this collection script. [Google model catalog](https://aistudio.google.com/docs/models)
+
+From the repository root, estimate the authorized workload locally. The dry run reads no key and makes no network requests.
+
+```sh
+python prospective-trial/gemini_trial.py prompts.csv --dry-run \
+  --max-input-tokens 4096 --max-output-tokens 1024 --attempts 3
+```
+
+The reserve multiplies the exact manifest size by both models and all allowed attempts. It charges up to the input cap and reserves 65,536 thinking tokens on top of the configured visible output cap for each attempt. The estimate uses standard text pricing through 200,000 input tokens with the higher January 2027 Flash rates. For 160 prompts and the example flags it reserves 960 possible attempts and 629,882,880 µUSD ($629.882880). This is a conservative reservation based on published model limits and rates. Check current prices before approving a budget. [Gemini pricing](https://aistudio.google.com/docs/pricing)
+
+For a later approved run, set `GOOGLE_API_KEY` in the local shell and use the same manifest and token limits with `--execute --out PATH --budget-micros APPROVED_CAP --pro-version EXPECTED_PRO --flash-version EXPECTED_FLASH`. Set both expected versions to the exact `modelVersion` strings registered for the study. The published endpoint IDs identify the requested models. The collector checks the returned version in every generation receipt because the provider controls endpoint revisions. The local gate rejects an estimate above the approved amount before reading the key. Approve the workload and set provider-side controls separately.
+
+During collection, the runner checks input counts before dispatch and stores the plan, per-attempt reservations, response hashes, terminal response and usage receipts, and aggregate estimated usage. Explicit HTTP 429 responses may be retried within the reserved attempt count. Backoff honors bounded retry hints. Reuse the same arguments and output directory to resume. An unresolved reservation stops dispatch so its outcome can be reconciled before resending. Run grading and paired analysis separately once collection is complete.
+
 ## Register the design
 
 1. Choose a named fresh source and eligibility rule with the necessary authorization. Record dates, source revisions, selection and exclusions. Check against the recoverable historical archives. The old v4 inventory could not be recovered, so disclose unknown overlap unless you can supply it. Use the human or semantic checks in [FRESHNESS.md](FRESHNESS.md) before locking. The tool checks normalized exact matches only.

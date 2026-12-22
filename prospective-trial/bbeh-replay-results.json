@@ -1,0 +1,315 @@
+{
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 20261222
+  },
+  "comparisons": {
+    "candidate_vs_always_reference": {
+      "losses": 1,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "task_stratified_paired_bootstrap_central_95_pp": [
+        -1.875,
+        0.0
+      ],
+      "ties": 159,
+      "weighted_gain_pp": -0.625,
+      "wins": 0
+    },
+    "candidate_vs_incumbent": {
+      "losses": 0,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "task_stratified_paired_bootstrap_central_95_pp": [
+        0.0,
+        0.0
+      ],
+      "ties": 160,
+      "weighted_gain_pp": 0.0,
+      "wins": 0
+    },
+    "development_token_penalty_vs_always_reference": {
+      "losses": 1,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "task_stratified_paired_bootstrap_central_95_pp": [
+        -1.875,
+        0.0
+      ],
+      "ties": 159,
+      "weighted_gain_pp": -0.625,
+      "wins": 0
+    },
+    "incumbent_vs_always_reference": {
+      "losses": 1,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "task_stratified_paired_bootstrap_central_95_pp": [
+        -1.875,
+        0.0
+      ],
+      "ties": 159,
+      "weighted_gain_pp": -0.625,
+      "wins": 0
+    },
+    "quota_accuracy_oracle_vs_always_reference": {
+      "losses": 0,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "task_stratified_paired_bootstrap_central_95_pp": [
+        0.0,
+        0.0
+      ],
+      "ties": 160,
+      "weighted_gain_pp": 0.0,
+      "wins": 0
+    },
+    "unrestricted_accuracy_oracle_vs_always_reference": {
+      "losses": 0,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "task_stratified_paired_bootstrap_central_95_pp": [
+        0.0,
+        0.0
+      ],
+      "ties": 160,
+      "weighted_gain_pp": 0.0,
+      "wins": 0
+    }
+  },
+  "development_label_counts": {
+    "boolean_expressions": {
+      "alternate_only": 0,
+      "both_correct": 12,
+      "both_wrong": 64,
+      "reference_only": 4
+    },
+    "multistep_arithmetic": {
+      "alternate_only": 0,
+      "both_correct": 0,
+      "both_wrong": 79,
+      "reference_only": 1
+    }
+  },
+  "development_token_penalty": {
+    "fit": "Separate per-task ordinary least squares on development prompt character length.",
+    "fixed_penalty_risk_units_per_1000_tokens": 0.1,
+    "task_models": {
+      "boolean_expressions": {
+        "center_chars": 2659.225,
+        "mean_alternate_minus_reference_tokens": 1.7375,
+        "slope_tokens_per_char": 0.0025575299931357037
+      },
+      "multistep_arithmetic": {
+        "center_chars": 997.9875,
+        "mean_alternate_minus_reference_tokens": 30.6125,
+        "slope_tokens_per_char": -0.14742321204648307
+      }
+    }
+  },
+  "frozen_policy_diagnostics": {
+    "per_task": {
+      "boolean_expressions": {
+        "coefficient_count": 5845,
+        "coefficients_equal": true,
+        "intercepts_equal": true,
+        "score_length_spearman": {
+          "candidate": -0.02511764740743448,
+          "incumbent": -0.02511764740743448
+        },
+        "unique_scores": {
+          "candidate": 80,
+          "incumbent": 80
+        }
+      },
+      "multistep_arithmetic": {
+        "coefficient_count": 9078,
+        "coefficients_equal": true,
+        "intercepts_equal": true,
+        "score_length_spearman": {
+          "candidate": -0.012611567247036628,
+          "incumbent": -0.012611567247036628
+        },
+        "unique_scores": {
+          "candidate": 80,
+          "incumbent": 80
+        }
+      }
+    },
+    "pooled": {
+      "candidate": {
+        "score_arithmetic_task_indicator_spearman": -0.7033887458317792,
+        "score_length_spearman": 0.589880126632293,
+        "score_tied_at_quota_boundary": false
+      },
+      "incumbent": {
+        "score_arithmetic_task_indicator_spearman": -0.7033887458317792,
+        "score_length_spearman": 0.589880126632293,
+        "score_tied_at_quota_boundary": false
+      }
+    },
+    "score_vectors_equal": true
+  },
+  "policies": {
+    "always_reference": {
+      "alternate_calls": 0,
+      "correct": 15,
+      "per_task": {
+        "boolean_expressions": {
+          "alternate_calls": 0,
+          "correct": 15,
+          "rows": 80
+        },
+        "multistep_arithmetic": {
+          "alternate_calls": 0,
+          "correct": 0,
+          "rows": 80
+        }
+      },
+      "selected_endpoint_latency_ms": {
+        "p50": 1933.628482,
+        "p95": 2753.495638
+      },
+      "selected_tokens": 137883,
+      "weighted_accuracy_pct": 9.375
+    },
+    "candidate": {
+      "alternate_calls": 80,
+      "correct": 14,
+      "per_task": {
+        "boolean_expressions": {
+          "alternate_calls": 10,
+          "correct": 14,
+          "rows": 80
+        },
+        "multistep_arithmetic": {
+          "alternate_calls": 70,
+          "correct": 0,
+          "rows": 80
+        }
+      },
+      "selected_endpoint_latency_ms": {
+        "p50": 1696.793095,
+        "p95": 2715.693653
+      },
+      "selected_tokens": 139592,
+      "weighted_accuracy_pct": 8.75
+    },
+    "development_token_penalty": {
+      "alternate_calls": 80,
+      "correct": 14,
+      "per_task": {
+        "boolean_expressions": {
+          "alternate_calls": 12,
+          "correct": 14,
+          "rows": 80
+        },
+        "multistep_arithmetic": {
+          "alternate_calls": 68,
+          "correct": 0,
+          "rows": 80
+        }
+      },
+      "selected_endpoint_latency_ms": {
+        "p50": 1682.778489,
+        "p95": 2715.693653
+      },
+      "selected_tokens": 139342,
+      "weighted_accuracy_pct": 8.75
+    },
+    "incumbent": {
+      "alternate_calls": 80,
+      "correct": 14,
+      "per_task": {
+        "boolean_expressions": {
+          "alternate_calls": 10,
+          "correct": 14,
+          "rows": 80
+        },
+        "multistep_arithmetic": {
+          "alternate_calls": 70,
+          "correct": 0,
+          "rows": 80
+        }
+      },
+      "selected_endpoint_latency_ms": {
+        "p50": 1696.793095,
+        "p95": 2715.693653
+      },
+      "selected_tokens": 139592,
+      "weighted_accuracy_pct": 8.75
+    },
+    "quota_accuracy_oracle": {
+      "alternate_calls": 80,
+      "correct": 15,
+      "per_task": {
+        "boolean_expressions": {
+          "alternate_calls": 61,
+          "correct": 15,
+          "rows": 80
+        },
+        "multistep_arithmetic": {
+          "alternate_calls": 19,
+          "correct": 0,
+          "rows": 80
+        }
+      },
+      "selected_endpoint_latency_ms": {
+        "p50": 905.897235,
+        "p95": 2571.194342
+      },
+      "selected_tokens": 136774,
+      "weighted_accuracy_pct": 9.375
+    },
+    "unrestricted_accuracy_oracle": {
+      "alternate_calls": 9,
+      "correct": 15,
+      "per_task": {
+        "boolean_expressions": {
+          "alternate_calls": 0,
+          "correct": 15,
+          "rows": 80
+        },
+        "multistep_arithmetic": {
+          "alternate_calls": 9,
+          "correct": 0,
+          "rows": 80
+        }
+      },
+      "selected_endpoint_latency_ms": {
+        "p50": 1825.935776,
+        "p95": 2734.98164
+      },
+      "selected_tokens": 136774,
+      "weighted_accuracy_pct": 9.375
+    }
+  },
+  "registered_lock_sha256": "617453781bf9ffae45ea2619af99b368523693400a28dba50e76dc5aaa8b3d7e",
+  "scope": "Retrospective fixed-cohort analysis of saved paired outcomes. The oracles use evaluation outcomes. McNemar and the task-stratified paired bootstrap are conditional diagnostics. The bootstrap resamples prompt pairs within tasks with the recorded selections held fixed. Random latency ranges describe quota assignments for these measured endpoint latencies. Results do not establish performance across new batches.",
+  "task_count_matched_random": {
+    "alternate_calls_by_task": {
+      "boolean_expressions": 10,
+      "multistep_arithmetic": 70
+    },
+    "expected_correct": 14.875,
+    "expected_correct_exact_fraction": "119/8",
+    "expected_selected_tokens": 139628.0,
+    "expected_selected_tokens_exact_fraction": "139628",
+    "expected_weighted_accuracy_pct": 9.296875
+  },
+  "uniform_exact_global_quota": {
+    "expected_correct": 14.5,
+    "expected_correct_exact_fraction": "29/2",
+    "expected_selected_tokens": 138947.0,
+    "expected_selected_tokens_exact_fraction": "138947",
+    "expected_weighted_accuracy_pct": 9.0625,
+    "selected_endpoint_latency_order_statistics": {
+      "p50": {
+        "assignment_median": 946.620749,
+        "assignment_p2_5": 929.713827,
+        "assignment_p97_5": 1037.098347,
+        "expected_ms": 953.7987899197316
+      },
+      "p95": {
+        "assignment_median": 2715.693653,
+        "assignment_p2_5": 2685.956828,
+        "assignment_p97_5": 2744.141577,
+        "expected_ms": 2718.693548319855
+      }
+    }
+  }
+}
