@@ -1,0 +1,42 @@
+[
+  {
+    "audit_fraction": 0.25,
+    "audit_sizes": [
+      38,
+      38
+    ],
+    "mean_pooled_lower_pp": -3.501,
+    "scenario_pass_rate": 0.0,
+    "monte_carlo_se": 0.0
+  },
+  {
+    "audit_fraction": 0.5,
+    "audit_sizes": [
+      75,
+      75
+    ],
+    "mean_pooled_lower_pp": -1.7074,
+    "scenario_pass_rate": 0.0,
+    "monte_carlo_se": 0.0
+  },
+  {
+    "audit_fraction": 0.75,
+    "audit_sizes": [
+      113,
+      113
+    ],
+    "mean_pooled_lower_pp": -0.6916000000000001,
+    "scenario_pass_rate": 0.02,
+    "monte_carlo_se": 0.008854377448471461
+  },
+  {
+    "audit_fraction": 1,
+    "audit_sizes": [
+      150,
+      150
+    ],
+    "mean_pooled_lower_pp": 0.6,
+    "scenario_pass_rate": 1.0,
+    "monte_carlo_se": 0.0
+  }
+]

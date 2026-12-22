@@ -1,0 +1,11 @@
+{
+  "seed": 48107,
+  "replicates": 250,
+  "alpha": 0.05,
+  "margin_pp": 1,
+  "audit_fractions": [0.25, 0.5, 0.75, 1],
+  "strata": [
+    {"task": "math", "n": 1000, "wins": 35, "losses": 27, "ties": 88, "weight": 0.5},
+    {"task": "science", "n": 1000, "wins": 34, "losses": 30, "ties": 86, "weight": 0.5}
+  ]
+}

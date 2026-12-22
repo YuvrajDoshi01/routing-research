@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in,letterpaper]{geometry}
+\usepackage{amsmath,booktabs,lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173B54}
+\definecolor{sea}{HTML}{06736C}
+\hypersetup{colorlinks,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{{\small\sffamily\color{sea}#1\par}}
+\makeatletter\let\tablefile\@@input\makeatother
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Defending the budget and accuracy claims\\in task-aware LLM routing\par}
+\tagline{Research supplement \quad / \quad Fixed-call replay, planned spend and accuracy audits}
+
+\head{1. Scope and primary comparison}
+This supplement uses two public archives. The original v4 project files were unavailable. The RouteLLM results below use newly fitted signed and positive-loss ridge rankers on a new split of its published binary endpoint outcomes \cite{routellm}. They supplement the original frozen-checkpoint comparison on a different split. Reuse of the same outcomes limits the strength of independent validation.
+
+We use the archived GPT-4-1106-preview and Mixtral-8x7B-Instruct-v0.1 outcomes. After the published exclusions and exact prompt deduplication, a seed-fixed stratified split leaves 7,619 development and 7,620 evaluation prompts. Task-specific character TF--IDF ridge models share features, penalty and split. The signed target is reference minus alternate correctness. The gross target takes its positive part. Evaluation policies use exactly $\lfloor Bn\rfloor$ alternate calls with a common tie order. The primary point is $B=0.5$. A balanced 1,200-prompt subset tests sensitivity to task mix.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Batch & Policy & Alternate calls & Accuracy \% & Flips \% & Rescues \%\\\midrule
+\tablefile results/route_table.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Results at half offload. A flip loses a stored reference success. A rescue gains a success where the reference failed. Each rate divides by all prompts in the batch. Signed task means select task counts and retain the signed ridge order within tasks.}
+
+At the primary quota, gross ridge adds 24 correct answers over signed ridge, and six over signed task means. Its accuracy change versus signed ridge is $+1.529$ points on GSM8K and $+0.201$ on MMLU. At 25\% and 75\% offload, the original-mix accuracy changes are $-0.328$ and $-0.026$ points even though flips decline. This separates negative-flip protection from net accuracy.
+
+\head{Attribution at the same integer budget}
+Cross the task quotas and the within-task order of the two policies, producing four batch assignments. Average the two paths from signed to gross. In the original-mix primary comparison, the gross router reduces flips by 0.669 points. Of this, 0.085 comes from quotas and 0.584 from ranking. The balanced subset yields 0.250 and 0.583 points respectively. The earlier Qwen allocation-dominant case and this ranking-dominant case are evidence that the mechanism varies with the workload and policies.
+
+\newpage
+\head{2. Match a decision-time price plan}
+\begingroup\small
+RouterBench \cite{routerbench} supplies zero-shot response prices and correctness. We retain 26,656 complete cases across MMLU, HellaSwag, ARC-Challenge and WinoGrande. Fit per-task signed and gross ridge scores on the training half of each of five seeded two-fold splits. Estimate the two endpoint prices separately using training means by task and prompt-length quartile. On a test fold, round the estimated saving from each substitution to a common tick of \$0.0001.
+
+Group test prompts by their predicted saving tick. Assign each policy exactly the same number of substitutions in each group using largest-remainder rounding to the total fold quota. Policies order prompts within each predicted-saving group. The total tick savings and call counts therefore agree before test outcomes or realized prices enter the comparison. The method can be used when budget parity under a specified price estimator is the desired control.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Alternate & Offload \% & Flip reduction & Accuracy gain & Added USD & Added bill pp\\\midrule
+\tablefile results/routerbench_table.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} Gross versus signed ridge. Gains in accuracy and reductions in flips use percentage points. The final column is the added historical price as a share of the all-reference bill, in points. Each row averages five splits of the same prompts.}
+
+At half offload both pairs improve flips and accuracy. ARC-Challenge accuracy falls by more than 0.8 points for both pairs. Archived prices rise by about ten cents for each complete cohort despite exact planned parity. The price estimator uses prompt information and cannot know actual output length. The historical figures exclude routing overhead and retries. They do not establish a realized dollar cap. Equal planned price groups can also restrict the policies' opportunity to rank across groups. For a live dollar cap, the rollout must explicitly reserve an enforceable price bound per call or quantify overruns.
+
+\head{3. Audit accuracy before switching policies}
+Fix a batch and both policies' assignments. Only prompts with different endpoint assignments can change the accuracy contrast. Within each task, sample uniformly without replacement from these disagreements. Let $D_g$ be the number of disagreements, $N_g$ the full number of prompts, and $W_g,L_g$ the unknown counts where the challenger helps or harms. Invert the hypergeometric tails separately for $W_g,L_g$. If the resulting count intervals are $[w_l,w_u]$ and $[l_l,l_u]$, the task accuracy change lies in
+\[
+  \left[(w_l-l_u)/N_g,\quad(w_u-l_l)/N_g\right].
+\]
+Use $\alpha/16$ for each tail to cover two groups, two signs, two tails and two batch definitions at one prespecified audit fraction. Weight task bounds by task sizes for the pooled contrast. This is conditional randomization over a finite archive. It permits arbitrary dependence among the archived outcomes. It does not validate future traffic or justify choosing the audit size after inspecting outcomes without adjustment.
+
+Switch only when the pooled lower bound is nonnegative and each task lower bound is at least $-1$ point. At half offload, 1,174 assignments differ on the original workload and 132 on the balanced subset. Auditing half of the disagreements yields zero approvals in 30 replays for either batch. At three quarters the original batch approves twice and the balanced subset never approves. A census observes a positive change in both tasks and approves both. These sensitivity replays characterize how many disagreements a small benefit may require auditing. A live audit would incur extra endpoint calls and must budget for them.
+
+\endgroup
+\newpage
+\head{4. Position the paper and narrow its claims}
+\textbf{Lead with the crossed comparison.} The useful question is how much of the difference between two held-out policies comes from task counts and how much comes from order within tasks. The attribution depends on the chosen task partition and implemented ranks. A quota swap varies assignments, and it provides a descriptive comparison of policies on those prompts.
+
+\textbf{Acknowledge close precedents.} Lee decomposes oracle opportunity by task and language \cite{lee}. Kumar and Saminathan hold realized per-benchmark model shares fixed in a permutation control \cite{kumar}. Hossen et al.\ study group regressions under global and per-language quotas \cite{hossen}. ARoute compares routers at a fixed strong-call share and uses separate equal-dollar analyses \cite{aroute}. The Routing Plateau documents weak gains from fine-grained correctness prediction in many routers \cite{plateau}. These precedents narrow the claim to the specific crossed-policy decomposition, paired flip and rescue reporting, and the exact budget controls.
+
+\textbf{Separate the claims by what is known.} The integer budget is exact for the analyzed batch. The rounded RouterBench price plan is exact with respect to its fitted estimator. Archived prices are evaluated descriptively afterward. Finite-population inference concerns randomly audited assignments on the fixed batch. None of the three shortcuts substitutes for a prospective trial of actual expenditure and accuracy.
+
+\textbf{The next acceptance-critical experiment.} Freeze the taxonomy, endpoints, candidate policies and tolerance. Collect fresh paired outcomes from a disjoint prompt stream. Use one preregistered operating point, measure provider charges and all routing overhead, and report task-level harm and pooled accuracy together. Specify the switch rule and audit size before seeing outcomes. Document how endpoint failures and missing charges are handled. If the data cannot establish task-level protection at useful savings, retain that result as a limitation of the available evidence.
+
+\begin{thebibliography}{9}\small
+\bibitem{routellm} I. Ong et al. RouteLLM: Learning to Route LLMs with Preference Data. ICLR, 2025. \href{https://arxiv.org/abs/2406.18665}{arXiv:2406.18665}.
+\bibitem{routerbench} Hu et al. RouterBench: A Benchmark for Multi-LLM Routing System. \href{https://arxiv.org/abs/2403.12031}{arXiv:2403.12031}, 2024.
+\bibitem{lee} J. Lee. Most of the LLM Routing Gap Is Task Type. \href{https://arxiv.org/html/2608.23023\#S4}{arXiv:2608.23023, Sec. 4}, 2026.
+\bibitem{kumar} K. N. Kumar and S. K. Saminathan. Task- and Session-Level Model Routing. \href{https://arxiv.org/html/2608.14641\#S6.T9}{arXiv:2608.14641, Table 9}, 2026.
+\bibitem{hossen} M. S. Hossen et al. Who Pays for Efficient Inference? \href{https://arxiv.org/html/2610.23249\#S5.SS4}{arXiv:2610.23249, Sec. 5.4}, 2026.
+\bibitem{aroute} D. Zhang et al. ARoute: Task-Aligned Batch and Streaming Model Routing. \href{https://arxiv.org/html/2611.13209\#S4.SS4.SSS2}{arXiv:2611.13209, Sec. 4.4.2}, 2026.
+\bibitem{plateau} Y. Lu et al. The Routing Plateau. \href{https://arxiv.org/html/2606.07587\#S5.SS1}{arXiv:2606.07587, Sec. 5.1}, 2026.
+\end{thebibliography}
+\end{document}
