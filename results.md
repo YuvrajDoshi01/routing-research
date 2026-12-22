@@ -61,6 +61,21 @@ With the pinned Qwen trial artifacts and source cohort staged, run `python prosp
 
 The RouteLLM replay below controls the exact number of alternate calls. Its gross ranker beat the signed ranker by 0.315 percentage points at 3,810 alternate calls. RouterBench matched rounded predicted spend and call counts, and the gross variant gained about 0.19 to 0.22 percentage points at half offload while increasing replayed archive cost. The live Qwen run used different models and tasks and returned a 0-point candidate gain. The offline comparisons provide design baselines for call and spend controls. Each accuracy result applies to its own cohort.
 
+## Local reserve pilot on answer format
+
+The two installed Qwen models each saw the same 20 reserved BBEH prompts in both formats. The original trial had not used these prompts. The pilot ran **80 local generations** with **$0 API charges**, with 69,224 input tokens, 10,426 completion tokens and zero terminal failures. Both formats used a 512-token completion limit. Format order alternated within each task and model.
+
+| Checkpoint | Format | Correct | Invalid format | Truncated | Endpoint p50 / p95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen2.5 1.5B | Answer-only | 2/20 | 2 | 2 | 2,127.63 / 9,051.72 ms |
+| Qwen2.5 1.5B | Reasoning + final line | 1/20 | 16 | 11 | 8,896.98 / 10,109.85 ms |
+| Qwen2.5 0.5B | Answer-only | 2/20 | 11 | 2 | 670.74 / 6,405.52 ms |
+| Qwen2.5 0.5B | Reasoning + final line | 0/20 | 17 | 4 | 805.39 / 6,501.96 ms |
+
+Invalid-format and truncation counts can overlap. A truncated response scores as incorrect. Reasoning rescued no answers and lost one answer for the 1.5B checkpoint and two for the 0.5B checkpoint. All correct answers were in Boolean Expressions. Under answer-only, the models got the same two prompts right. Under reasoning, only the 1.5B model answered any prompt correctly. This supplies no alternate-only correct answers to train a rescue signal on this cohort.
+
+These results describe the specified prompts, parser and token allowance. Endpoint latency excludes server startup. See the [aggregate report](prospective-trial/bbeh-reasoning-pilot-results.json) and [reproduction steps](prospective-trial/README.md#replay-the-reserve-prompt-format-pilot).
+
 ## Future Gemini collection
 
 The [Gemini runner](prospective-trial/gemini_trial.py) prepares a paired Pro/Flash collection. The current evidence contains zero Gemini generations and $0 Gemini spend. A future disjoint pilot can measure whether both endpoints score above the Qwen trial floor and whether their errors differ before an evaluation is locked. [Runner setup](prospective-trial/README.md#prepare-a-gemini-proflash-collection)

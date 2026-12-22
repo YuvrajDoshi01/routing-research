@@ -1,0 +1,297 @@
+{
+  "api_cost_micros": 0,
+  "generation_attempts": 80,
+  "latency_scope": "Conditions are counterbalanced within each task and checkpoint. Endpoint latency excludes server startup. Warm-up, thermal effects, and process restarts can still affect timing.",
+  "protocol_sha256": "c081de4f59d2f55fa2e47df7565bcf093235c7cbe5b4e8efef82e9deffec8630",
+  "results": {
+    "boolean_expressions": {
+      "by_model_and_condition": {
+        "alternate": {
+          "answer_only": {
+            "accuracy_pct": 20.0,
+            "attempts": 10,
+            "correct": 2,
+            "invalid_format": 1,
+            "latency_ms": {
+              "p50": 798.106711,
+              "p95": 953.442666
+            },
+            "measured_completion_tokens": 43,
+            "measured_prompt_tokens": 12331,
+            "terminal_failures": 0,
+            "truncated": 0,
+            "usage_measured_calls": 10
+          },
+          "reasoning": {
+            "accuracy_pct": 0.0,
+            "attempts": 10,
+            "correct": 0,
+            "invalid_format": 10,
+            "latency_ms": {
+              "p50": 833.607646,
+              "p95": 1749.233054
+            },
+            "measured_completion_tokens": 54,
+            "measured_prompt_tokens": 12641,
+            "terminal_failures": 0,
+            "truncated": 0,
+            "usage_measured_calls": 10
+          }
+        },
+        "reference": {
+          "answer_only": {
+            "accuracy_pct": 20.0,
+            "attempts": 10,
+            "correct": 2,
+            "invalid_format": 0,
+            "latency_ms": {
+              "p50": 2498.579693,
+              "p95": 3230.224945
+            },
+            "measured_completion_tokens": 30,
+            "measured_prompt_tokens": 12331,
+            "terminal_failures": 0,
+            "truncated": 0,
+            "usage_measured_calls": 10
+          },
+          "reasoning": {
+            "accuracy_pct": 10.0,
+            "attempts": 10,
+            "correct": 1,
+            "invalid_format": 6,
+            "latency_ms": {
+              "p50": 4146.907405,
+              "p95": 10190.507149
+            },
+            "measured_completion_tokens": 1471,
+            "measured_prompt_tokens": 12641,
+            "terminal_failures": 0,
+            "truncated": 2,
+            "usage_measured_calls": 10
+          }
+        }
+      },
+      "cross_model_complementarity": {
+        "answer_only": {
+          "alternate_only_correct": 0,
+          "both_correct": 2,
+          "both_wrong": 8,
+          "reference_only_correct": 0
+        },
+        "reasoning": {
+          "alternate_only_correct": 0,
+          "both_correct": 0,
+          "both_wrong": 9,
+          "reference_only_correct": 1
+        }
+      },
+      "paired_reasoning_vs_answer_only": {
+        "alternate": {
+          "reasoning_losses": 2,
+          "reasoning_minus_answer_only_pp": -20.0,
+          "reasoning_wins": 0,
+          "ties": 8
+        },
+        "reference": {
+          "reasoning_losses": 1,
+          "reasoning_minus_answer_only_pp": -10.0,
+          "reasoning_wins": 0,
+          "ties": 9
+        }
+      }
+    },
+    "multistep_arithmetic": {
+      "by_model_and_condition": {
+        "alternate": {
+          "answer_only": {
+            "accuracy_pct": 0.0,
+            "attempts": 10,
+            "correct": 0,
+            "invalid_format": 10,
+            "latency_ms": {
+              "p50": 345.991087,
+              "p95": 6421.598036
+            },
+            "measured_completion_tokens": 1064,
+            "measured_prompt_tokens": 4665,
+            "terminal_failures": 0,
+            "truncated": 2,
+            "usage_measured_calls": 10
+          },
+          "reasoning": {
+            "accuracy_pct": 0.0,
+            "attempts": 10,
+            "correct": 0,
+            "invalid_format": 7,
+            "latency_ms": {
+              "p50": 431.386774,
+              "p95": 6506.941709
+            },
+            "measured_completion_tokens": 2100,
+            "measured_prompt_tokens": 4975,
+            "terminal_failures": 0,
+            "truncated": 4,
+            "usage_measured_calls": 10
+          }
+        },
+        "reference": {
+          "answer_only": {
+            "accuracy_pct": 0.0,
+            "attempts": 10,
+            "correct": 0,
+            "invalid_format": 2,
+            "latency_ms": {
+              "p50": 1029.613715,
+              "p95": 9058.187956
+            },
+            "measured_completion_tokens": 1050,
+            "measured_prompt_tokens": 4665,
+            "terminal_failures": 0,
+            "truncated": 2,
+            "usage_measured_calls": 10
+          },
+          "reasoning": {
+            "accuracy_pct": 0.0,
+            "attempts": 10,
+            "correct": 0,
+            "invalid_format": 10,
+            "latency_ms": {
+              "p50": 8958.849603,
+              "p95": 9313.69718
+            },
+            "measured_completion_tokens": 4614,
+            "measured_prompt_tokens": 4975,
+            "terminal_failures": 0,
+            "truncated": 9,
+            "usage_measured_calls": 10
+          }
+        }
+      },
+      "cross_model_complementarity": {
+        "answer_only": {
+          "alternate_only_correct": 0,
+          "both_correct": 0,
+          "both_wrong": 10,
+          "reference_only_correct": 0
+        },
+        "reasoning": {
+          "alternate_only_correct": 0,
+          "both_correct": 0,
+          "both_wrong": 10,
+          "reference_only_correct": 0
+        }
+      },
+      "paired_reasoning_vs_answer_only": {
+        "alternate": {
+          "reasoning_losses": 0,
+          "reasoning_minus_answer_only_pp": 0.0,
+          "reasoning_wins": 0,
+          "ties": 10
+        },
+        "reference": {
+          "reasoning_losses": 0,
+          "reasoning_minus_answer_only_pp": 0.0,
+          "reasoning_wins": 0,
+          "ties": 10
+        }
+      }
+    },
+    "pooled": {
+      "by_model_and_condition": {
+        "alternate": {
+          "answer_only": {
+            "accuracy_pct": 10.0,
+            "attempts": 20,
+            "correct": 2,
+            "invalid_format": 11,
+            "latency_ms": {
+              "p50": 670.741286,
+              "p95": 6405.521606
+            },
+            "measured_completion_tokens": 1107,
+            "measured_prompt_tokens": 16996,
+            "terminal_failures": 0,
+            "truncated": 2,
+            "usage_measured_calls": 20
+          },
+          "reasoning": {
+            "accuracy_pct": 0.0,
+            "attempts": 20,
+            "correct": 0,
+            "invalid_format": 17,
+            "latency_ms": {
+              "p50": 805.389406,
+              "p95": 6501.961796
+            },
+            "measured_completion_tokens": 2154,
+            "measured_prompt_tokens": 17616,
+            "terminal_failures": 0,
+            "truncated": 4,
+            "usage_measured_calls": 20
+          }
+        },
+        "reference": {
+          "answer_only": {
+            "accuracy_pct": 10.0,
+            "attempts": 20,
+            "correct": 2,
+            "invalid_format": 2,
+            "latency_ms": {
+              "p50": 2127.629515,
+              "p95": 9051.724287
+            },
+            "measured_completion_tokens": 1080,
+            "measured_prompt_tokens": 16996,
+            "terminal_failures": 0,
+            "truncated": 2,
+            "usage_measured_calls": 20
+          },
+          "reasoning": {
+            "accuracy_pct": 5.0,
+            "attempts": 20,
+            "correct": 1,
+            "invalid_format": 16,
+            "latency_ms": {
+              "p50": 8896.979033,
+              "p95": 10109.84678
+            },
+            "measured_completion_tokens": 6085,
+            "measured_prompt_tokens": 17616,
+            "terminal_failures": 0,
+            "truncated": 11,
+            "usage_measured_calls": 20
+          }
+        }
+      },
+      "cross_model_complementarity": {
+        "answer_only": {
+          "alternate_only_correct": 0,
+          "both_correct": 2,
+          "both_wrong": 18,
+          "reference_only_correct": 0
+        },
+        "reasoning": {
+          "alternate_only_correct": 0,
+          "both_correct": 0,
+          "both_wrong": 19,
+          "reference_only_correct": 1
+        }
+      },
+      "paired_reasoning_vs_answer_only": {
+        "alternate": {
+          "reasoning_losses": 2,
+          "reasoning_minus_answer_only_pp": -10.0,
+          "reasoning_wins": 0,
+          "ties": 18
+        },
+        "reference": {
+          "reasoning_losses": 1,
+          "reasoning_minus_answer_only_pp": -5.0,
+          "reasoning_wins": 0,
+          "ties": 19
+        }
+      }
+    }
+  },
+  "scope": "Descriptive pilot on the fixed 20 reserved prompts. Local electricity and hardware are unmetered."
+}

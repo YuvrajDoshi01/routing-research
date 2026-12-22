@@ -85,6 +85,11 @@ The routing scorer took 5.83 ms p50 and 9.42 ms p95 per prompt, reported separat
 \subsection{Token penalty replay}
 We fit a linear predictor per task on development receipts. Its input is prompt character count and its target is alternate-minus-reference total token usage. At the same 80-call quota, we add 0.1 score units per 1,000 predicted extra tokens to the frozen gross loss score before ranking. Four assignments changed. The adjusted policy still scored 14/160 and retained 93.33\% of reference accuracy. Usage fell from 139,592 to 139,342 tokens, leaving usage 1.06\% above always-reference. This exploratory policy was designed after the original study and fit using development receipts. The replay code and aggregate output are in the repository.
 
+\subsection{Reserve pilot on answer format}
+We evaluated the same two checkpoints on 20 previously unused BBEH reserve prompts, with 10 prompts per task. Each checkpoint answered each prompt in two formats: answer only, and brief reasoning followed by one final answer line. Both formats had a 512-token completion limit, and format order alternated within each task and checkpoint. The run completed all 80 local generations, using 69,224 input and 10,426 completion tokens at zero API charge.
+
+Each model scored 2/20 in the answer-only arm. With the reasoning prompt, the 1.5B model scored 1/20 and the 0.5B model scored 0/20. All correct responses came from Boolean Expressions. Reasoning rescued no answers and lost one and two correct answers for the 1.5B and 0.5B models, respectively. The 1.5B model reached the completion limit on 11 reasoning prompts versus two answer-only prompts. There were no alternate-only correct outcomes in either format. These observations apply to the selected prompts, exact grading rule, and completion limit.
+
 \section{Discussion}
 The evaluation does not show a ranking advantage: the learned policies produced the same allocation. This is an informative design outcome because task-level feasibility and quota can dominate the apparent comparison when development data contain no alternate-only successes. It also means that a larger evaluation set alone would not identify a ranking effect unless the policies first disagree on prompts with differing paired outcomes.
 

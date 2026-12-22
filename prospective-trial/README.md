@@ -26,6 +26,17 @@ python prospective-trial/local_trial.py
 
 The launcher verifies the packaged cohort and pinned assets. It uses a fixed run directory, loopback-only generation, durable request reservations and zero retries. The cap is 760 generations with a maximum 3,112,960 combined tokens and $0 in API charges. It fits the rankers on development outcomes, records pilot assignments before pilot collection, and locks evaluation assignments before evaluation generation. It produces paired receipts and grades, a per-prompt local API ledger, and a comparative report. An unresolved reservation halts resume without resending that request. [Local trial results](../results.md)
 
+## Replay the reserve prompt format pilot
+
+The pilot compares answer-only and brief reasoning prompts on the 20 previously unused BBEH reserve items. Each prompt runs once in each format on both installed Qwen endpoints, for 80 local generations. Both formats have the same 512 completion-token cap and 4,096-token context. Format order alternates within each task and model. The second format requires a rationale followed by exactly one final line such as `FINAL: (A)` or `FINAL: -42`. Format failures and truncated outputs are counted separately and score as incorrect.
+
+```sh
+python prospective-trial/bbeh_reasoning_pilot.py --dry-run
+python prospective-trial/bbeh_reasoning_pilot.py
+```
+
+The run saves a frozen protocol, paired receipts, and a report under `research/data/bbeh/local-reasoning-pilot/`. The endpoint runtime is the same pinned loopback setup described above. Reusing the command resumes only slots with no reservation. A reservation without a terminal response stops the run. The reserve prompts are now an exploratory cohort for this project.
+
 ## Prepare a Gemini Pro/Flash collection
 
 The collector uses Gemini Developer API text requests to `gemini-3.1-pro-preview` and `gemini-3.8-flash`. Start with a disjoint pilot manifest with columns `prompt_id,task,prompt` and one unique ID per row. Include the answer-format instruction in `prompt` and keep grading targets in a separate local file. Freeze source and grading rules separately from this collection script. [Google model catalog](https://aistudio.google.com/docs/models)
@@ -41,7 +52,13 @@ The reserve multiplies the exact manifest size by both models and all allowed at
 
 For a later approved run, set `GOOGLE_API_KEY` in the local shell and use the same manifest and token limits with `--execute --out PATH --budget-micros APPROVED_CAP --pro-version EXPECTED_PRO --flash-version EXPECTED_FLASH`. Set both expected versions to the exact `modelVersion` strings registered for the study. The published endpoint IDs identify the requested models. The collector checks the returned version in every generation receipt because the provider controls endpoint revisions. The local gate rejects an estimate above the approved amount before reading the key. Approve the workload and set provider-side controls separately.
 
-During collection, the runner checks input counts before dispatch and stores the plan, per-attempt reservations, response hashes, terminal response and usage receipts, and aggregate estimated usage. Explicit HTTP 429 responses may be retried within the reserved attempt count. Backoff honors bounded retry hints. Reuse the same arguments and output directory to resume. An unresolved reservation stops dispatch so its outcome can be reconciled before resending. Run grading and paired analysis separately once collection is complete.
+During collection, the runner checks input counts before dispatch and stores the plan, per-attempt reservations, response hashes, terminal response and usage receipts, and aggregate estimated usage. Explicit HTTP 429 responses may be retried within the reserved attempt count. Backoff honors bounded retry hints. Reuse the same arguments and output directory to resume. An unresolved reservation stops dispatch so its outcome can be reconciled before resending. For the registered BBEH transfer experiment, use the frozen Qwen evaluation manifest and keep the completed Gemini run under the ignored `research/data/` directory. The Gemini collector sends the original manifest prompts, while the Qwen runner adds a final-answer instruction. The replay uses the pinned BBEH answer keys and the same exact-match grading rule for both Gemini endpoints. Use the same format instructions across model families when designing an independent comparison.
+
+```sh
+python prospective-trial/gemini_replay.py --run research/data/bbeh/gemini-trial
+```
+
+This validates receipts and applies the frozen Qwen routing choices to the saved Gemini pair. It reports realized paired collection usage and counterfactual selected call estimates from the registered rates. Gemini endpoint performance, routing transfer, and actual provider invoices answer different questions.
 
 ## Register the design
 

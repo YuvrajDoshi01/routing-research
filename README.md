@@ -1,5 +1,7 @@
 # Task-Aware LLM Routing
 
+[![Verify workflow status](https://github.com/YuvrajDoshi01/routing-research/actions/workflows/verify.yml/badge.svg)](https://github.com/YuvrajDoshi01/routing-research/actions/workflows/verify.yml)
+
 A reproducible system for comparing fixed-budget LLM routing policies. It fits task-specific TF-IDF ridge rankers, freezes each policy’s assignments before evaluation, and replays those selections against paired model responses. The local workflow covers development, pilot, and evaluation. Separate offline experiments cover RouteLLM and RouterBench.
 
 ## Headline results
@@ -17,6 +19,8 @@ The live local trial evaluated 160 BBEH prompts with Qwen2.5-Instruct 1.5B as th
 Routing reduced median endpoint latency by **12.25%** and used **1.24% more tokens**. The routers lost one reference success, and neither improved on the other. The frozen trial returned `retain_incumbent`. See the task breakdown, scope, and separate offline comparisons in [results.md](results.md).
 
 A retrospective replay of the same Qwen receipts gives **9.0625% expected accuracy** for uniform random routing at 80 alternate calls and a **9.375% hindsight oracle ceiling**. The paired accuracy difference has a bootstrap 95% interval of **[−1.875, 0] pp** and exact McNemar **p = 1.00**. A development-trained token penalty saved 250 tokens versus the frozen routers while retaining 93.33% of reference accuracy. Total usage remained 1.06% above always-reference. [Replay results and methods](results.md#retrospective-replay-of-the-qwen-receipts)
+
+A separate **80-call local reserve pilot** tested whether a brief rationale helps on the same two checkpoints. At a 512-token completion limit, each model scored 2/20 with answer-only prompts. Reasoning scored 1/20 on the 1.5B model and 0/20 on the 0.5B. [Reserve pilot results](results.md#local-reserve-pilot-on-answer-format)
 
 ## Quickstart
 
