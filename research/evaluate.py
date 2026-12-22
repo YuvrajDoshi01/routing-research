@@ -5,6 +5,7 @@ import io
 import json
 import urllib.request
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from zipfile import ZipFile
 
 import numpy as np
@@ -23,15 +24,29 @@ ALPHA_TAIL = 0.05 / (2 * 2 * 2 * 2)
 
 
 def load(path=DATA / "source.zip"):
-    if not path.exists():
-        path.parent.mkdir(exist_ok=True)
-        path.write_bytes(urllib.request.urlopen(
+    try:
+        archive = path.read_bytes()
+        downloaded = False
+    except FileNotFoundError:
+        with urllib.request.urlopen(
             f"https://codeload.github.com/lm-sys/RouteLLM/zip/{REV}", timeout=90
-        ).read())
-    if hashlib.sha256(path.read_bytes()).hexdigest() != DIGEST:
+        ) as response:
+            archive = response.read()
+        downloaded = True
+    if hashlib.sha256(archive).hexdigest() != DIGEST:
         raise ValueError("Archive checksum does not match the pinned release")
+    if downloaded:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = NamedTemporaryFile(dir=path.parent, delete=False)
+        temporary_path = Path(temporary.name)
+        try:
+            with temporary:
+                temporary.write(archive)
+            temporary_path.replace(path)
+        finally:
+            temporary_path.unlink(missing_ok=True)
     frames = []
-    with ZipFile(path) as z:
+    with ZipFile(io.BytesIO(archive)) as z:
         for task in ("gsm8k", "mmlu"):
             segment = f"/routellm/evals/{task}/"
             paths = sorted(x for x in z.namelist() if segment in x)

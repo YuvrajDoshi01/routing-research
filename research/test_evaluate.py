@@ -1,10 +1,58 @@
 """Check the fixed-call invariant and exact finite-population interval."""
+import hashlib
+import io
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
 import numpy as np
 import pandas as pd
 from scipy.stats import hypergeom
 
-from evaluate import ALPHA_TAIL, OUT, count_interval, policies
+from evaluate import ALPHA_TAIL, OUT, REV, count_interval, load, policies
+
+
+class ArchiveCache(unittest.TestCase):
+    def test_unverified_downloads_leave_the_cache_empty(self):
+        for response, error, message in (
+            (io.BytesIO(b"wrong archive"), ValueError, "checksum"),
+            (TimeoutError("request timed out"), TimeoutError, "timed out"),
+        ):
+            with self.subTest(message=message), TemporaryDirectory() as directory:
+                cache = Path(directory) / "source.zip"
+                options = {"side_effect": response} if isinstance(response, Exception) else {
+                    "return_value": response
+                }
+                with patch("evaluate.urllib.request.urlopen", **options) as download:
+                    with self.assertRaisesRegex(error, message):
+                        load(cache)
+                download.assert_called_once_with(
+                    f"https://codeload.github.com/lm-sys/RouteLLM/zip/{REV}", timeout=90
+                )
+                self.assertEqual(list(cache.parent.iterdir()), [])
+
+    def test_verified_archive_is_cached_and_reused(self):
+        buffer = io.BytesIO()
+        header = "prompt,gpt-4-1106-preview,mistralai/Mixtral-8x7B-Instruct-v0.1\n"
+        with ZipFile(buffer, "w") as archive:
+            for task, count in (("gsm8k", 1), ("mmlu", 15238)):
+                prefix = f"fixture/routellm/evals/{task}/"
+                archive.writestr(prefix + "contaminated_prompts.jsonl", '{"eval_prompt":"excluded"}\n')
+                archive.writestr(prefix + "rows.csv", header + "".join(
+                    f"{task}-{i},True,False\n" for i in range(count)
+                ))
+        payload = buffer.getvalue()
+        with TemporaryDirectory() as directory, patch(
+            "evaluate.DIGEST", hashlib.sha256(payload).hexdigest()
+        ), patch("evaluate.urllib.request.urlopen", return_value=io.BytesIO(payload)) as download:
+            cache = Path(directory) / "source.zip"
+            downloaded = load(cache)
+            pd.testing.assert_frame_equal(load(cache), downloaded)
+            self.assertEqual(cache.read_bytes(), payload)
+            self.assertEqual(list(cache.parent.iterdir()), [cache])
+            download.assert_called_once()
 
 
 class BudgetDefense(unittest.TestCase):

@@ -31,8 +31,10 @@ def read_rows(path):
 
 def indexed(rows):
     by_id = {row["prompt_id"]: row for row in rows}
-    if len(by_id) != len(rows) or "" in by_id:
-        raise ValueError("Prompt IDs must be unique and nonempty")
+    if len(by_id) != len(rows) or any(
+        not isinstance(key, str) or not key or key.strip() != key for key in by_id
+    ):
+        raise ValueError("Prompt IDs must be unique, nonempty and canonical")
     return by_id
 
 
@@ -43,6 +45,8 @@ def freeze(plan_path, manifest_path, previous_path, audit_entropy=None):
     plan = json.loads(plan_path.read_text())
     if not isinstance(plan.get("trial_id"), str) or not plan["trial_id"].strip():
         raise ValueError("Register a nonempty trial ID")
+    if type(plan.get("synthetic", False)) is not bool:
+        raise ValueError("synthetic must be a boolean")
     rows = read_rows(manifest_path)
     indexed(rows)
     tasks = plan["tasks"]
@@ -50,11 +54,13 @@ def freeze(plan_path, manifest_path, previous_path, audit_entropy=None):
                         or type(t["audit_n"]) is not int or t["audit_n"] < 0
                         for t in tasks.values()):
         raise ValueError("Every registered task needs positive n and nonnegative audit_n")
+    if any(not task or task.strip() != task for task in tasks):
+        raise ValueError("Task names must be nonempty and canonical")
     if not (0 < plan["alpha"] < 1 and 0 <= plan["margin_pp"] <= 100):
         raise ValueError("Invalid preregistered inference settings")
     if any(not math.isfinite(g["weight"]) or g["weight"] <= 0 for g in tasks.values()):
         raise ValueError("Each preregistered task weight must be positive")
-    if not math.isclose(sum(g["weight"] for g in tasks.values()), 1.0, abs_tol=1e-10):
+    if not math.isclose(sum(g["weight"] for g in tasks.values()), 1.0, rel_tol=0, abs_tol=1e-12):
         raise ValueError("Task weights must sum to one")
     if set(plan["endpoints"]) != {"reference", "alternate"}:
         raise ValueError("Register both endpoints explicitly")
@@ -67,8 +73,17 @@ def freeze(plan_path, manifest_path, previous_path, audit_entropy=None):
     artifacts = {}
     if not {"rankers", "judge", "runner", "sampling"}.issubset(plan["artifacts"]):
         raise ValueError("Freeze rankers, judge, runner and sampling materials")
-    if plan["compare_cost"] and "pricing" not in plan["artifacts"]:
-        raise ValueError("Freeze the pricing and accounting rules")
+    if plan["compare_cost"]:
+        if "pricing" not in plan["artifacts"]:
+            raise ValueError("Freeze the pricing and accounting rules")
+        if plan.get("report_total_trial_spend") is not True:
+            raise ValueError("Register separate actual trial spend for a monetary decision")
+        for field in (
+            "budget_micros", "collection_budget_micros", "collection_overhead_reserve_micros"
+        ):
+            value = plan.get(field)
+            if type(value) is not int or value < 0:
+                raise ValueError(f"{field} must be nonnegative integer microdollars")
     for name, rel in plan["artifacts"].items():
         path = plan_path.parent / rel
         artifacts[name] = dict(path=rel, sha256=digest(path.read_bytes()))
@@ -130,11 +145,8 @@ def freeze(plan_path, manifest_path, previous_path, audit_entropy=None):
                    alternate_calls=budget, audit_entropy=entropy)
     if plan["compare_cost"]:
         from cost import analyze_reserves
-        if plan.get("report_total_trial_spend") is not True:
-            raise ValueError("Register separate actual trial spend for a monetary decision")
-        limit, overhead = (plan[k] for k in ("collection_budget_micros", "collection_overhead_reserve_micros"))
-        if any(type(i) is not int or i < 0 for i in (limit,overhead)):
-            raise ValueError("Collection budget and overhead reserve must be nonnegative integer microdollars")
+        limit = plan["collection_budget_micros"]
+        overhead = plan["collection_overhead_reserve_micros"]
         package["reserve_check"] = analyze_reserves(rows, ledger_plan(plan, assignments))
         if any(p["reserved_budget_overrun_micros"] != 0
                for p in package["reserve_check"]["policies"].values()):
@@ -230,11 +242,22 @@ def analyze(lock_path, expected_sha256, endpoint_scores, receipts, cost_rows=Non
 def write_lock(folder, lock):
     folder.mkdir(parents=True, exist_ok=True)
     payload = (json.dumps(lock, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
-    with (folder / "lock.json").open("xb") as f:
-        f.write(payload)
-    with (folder / "audit_ids.csv").open("x", newline="") as f:
-        writer = csv.DictWriter(f, ["prompt_id", "task"]); writer.writeheader()
-        writer.writerows(lock["audit_rows"])
+    created = []
+    lock_path = folder / "lock.json"
+    audit_path = folder / "audit_ids.csv"
+    try:
+        with lock_path.open("xb") as f:
+            created.append(lock_path)
+            f.write(payload)
+        with audit_path.open("x", newline="") as f:
+            created.append(audit_path)
+            writer = csv.DictWriter(f, ["prompt_id", "task"])
+            writer.writeheader()
+            writer.writerows(lock["audit_rows"])
+    except BaseException:
+        for path in reversed(created):
+            path.unlink(missing_ok=True)
+        raise
     return digest(payload)
 
 

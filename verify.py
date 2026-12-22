@@ -32,15 +32,24 @@ def verify(build_pdf=False):
 
         for folder in (research, research / "routerbench", trial):
             run(folder, sys.executable, "-B", "-m", "unittest", "-v")
+        tables = [Path("results") / name for name in ("route_table.tex", "routerbench_table.tex")]
+        for table in tables:
+            (research / table).unlink(missing_ok=True)
         run(research, sys.executable, "-B", "tables.py")
-        for table in (research / "results").glob("*.tex"):
-            if table.read_bytes() != (ROOT / "research/results" / table.name).read_bytes():
+        for table in tables:
+            generated = research / table
+            if not generated.is_file():
+                raise ValueError(f"Table was not generated: {table.name}")
+            if generated.read_bytes() != (ROOT / "research" / table).read_bytes():
                 raise ValueError(f"Table did not reproduce: {table.name}")
         run(trial, sys.executable, "-B", "demo.py", str(work / "demo"))
         if build_pdf:
+            pdf = research / "defense.pdf"
+            pdf.unlink(missing_ok=True)
             for _ in range(2):
                 run(research, "pdflatex", "-interaction=batchmode", "-halt-on-error", "defense.tex")
-            assert (research / "defense.pdf").stat().st_size > 0
+            if not pdf.is_file() or pdf.stat().st_size == 0:
+                raise ValueError("PDF was not generated: defense.pdf")
     print("Release verification passed.")
 
 

@@ -16,6 +16,21 @@ def cached_count_bounds(events, population, sample, tail):
 
 
 def simulate(plan):
+    alpha = plan.get("alpha")
+    margin = plan.get("margin_pp")
+    replicates = plan.get("replicates")
+    fractions = plan.get("audit_fractions")
+    if type(alpha) not in (int, float) or not 0 < alpha < 1:
+        raise ValueError("alpha must be strictly between 0 and 1")
+    if type(margin) not in (int, float) or not 0 <= margin <= 100:
+        raise ValueError("margin_pp must be between 0 and 100")
+    if type(replicates) is not int or replicates <= 0:
+        raise ValueError("replicates must be a positive integer")
+    if not isinstance(fractions, (list, tuple)) or not fractions or any(
+        type(fraction) not in (int, float) or not 0 < fraction <= 1 for fraction in fractions
+    ):
+        raise ValueError("audit_fractions must be a nonempty sequence of numbers in (0, 1]")
+
     strata = plan["strata"]
     if not strata or not math.isclose(sum(g["weight"] for g in strata), 1.0):
         raise ValueError("Use fixed positive task weights summing to one")
@@ -25,18 +40,16 @@ def simulate(plan):
         if not 0 <= g["wins"] + g["losses"] + g["ties"] <= g["n"] or not g["n"] or g["weight"] <= 0:
             raise ValueError("Disagreements and weights must fit the registered population")
     rng = np.random.default_rng(plan["seed"])
-    alpha_tail = Fraction(str(plan["alpha"])) / (2 * len(strata))
+    alpha_tail = Fraction(str(alpha)) / (2 * len(strata))
     output = []
-    for fraction in plan["audit_fractions"]:
-        if not 0 < fraction <= 1:
-            raise ValueError("Audit fractions must be in (0,1]")
+    for fraction in fractions:
         lows, sample_sizes = [], []
         for group in strata:
             counts = [group[k] for k in ("wins","losses","ties")]
             n = sum(counts)
             m = math.ceil(n * fraction)
             sample_sizes.append(m)
-            sample = rng.multivariate_hypergeometric(counts,m,size=plan["replicates"])
+            sample = rng.multivariate_hypergeometric(counts,m,size=replicates)
             limits = []
             for w,l,_ in sample:
                 lo = cached_count_bounds(int(w),n,m,alpha_tail)[0]
@@ -45,13 +58,13 @@ def simulate(plan):
             lows.append(limits)
         arr = np.array(lows)
         pooled = np.array([g["weight"] for g in strata]) @ arr
-        approval = (pooled > 0) & np.all(arr >= -plan["margin_pp"],axis=0)
+        approval = (pooled > 0) & np.all(arr >= -margin,axis=0)
         simulated_pass_rate = float(approval.mean())
         output.append(dict(audit_fraction=fraction, audit_sizes=sample_sizes,
                            mean_pooled_lower_pp=float(pooled.mean()),
                            scenario_pass_rate=simulated_pass_rate,
                            monte_carlo_se=math.sqrt(simulated_pass_rate *
-                                      (1-simulated_pass_rate)/plan["replicates"])))
+                                      (1-simulated_pass_rate)/replicates)))
     return output
 
 
