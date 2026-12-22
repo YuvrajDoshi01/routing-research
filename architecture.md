@@ -1,6 +1,6 @@
 # Task-aware LLM routing architecture
 
-This Python research package compares policies that send a fixed share of a prompt batch to an alternate model. It measures pooled and task-level accuracy, counts correct answers lost and rescued, and examines how planned and observed costs differ. The release contains retrospective experiments and a prospective trial harness. Endpoint generation and judging for a live trial run outside this repository.
+This Python research package compares policies that send a fixed share of a prompt batch to an alternate model. It measures pooled and task-level accuracy, counts correct answers lost and rescued, and examines how planned and observed costs differ. The release contains retrospective experiments and a prospective trial harness. The prospective harness supports either the pinned local collector and deterministic grader or externally supplied receipts and grades.
 
 ## Data flow
 
@@ -14,7 +14,7 @@ flowchart TD
     F --> G
     G --> H[Research supplement PDF]
     I[Registered plan, scored manifest and overlap index] --> J[Freeze assignments and draw audit IDs]
-    J --> K[External paired collection and blinded grading]
+    J --> K[Paired local or external collection and grading]
     J --> L[Analyze frozen trial]
     K -->|Receipts, audit scores and optional ledger| L
     L --> M[Accuracy and cost verdict JSON]
@@ -39,6 +39,8 @@ Both replays compare a **signed** training target, reference correctness minus a
 
 [`demo.py`](prospective-trial/demo.py) exercises the full pipeline with fictional prompts, receipts, and charges. [`plan_audit.py`](prospective-trial/plan_audit.py) estimates how often the accuracy gate would pass under pilot-specified disagreement counts and audit sizes. That probability depends on the supplied scenario. The primary trial verdict applies to the frozen batch and registered assumptions.
 
+**Live local entry point.** Run [`local_trial.py`](prospective-trial/local_trial.py) for the pinned, offline localhost workflow. It verifies source and endpoint hashes, records a durable reservation before each generation, fits only on development answers, saves pilot assignments before collecting pilot outcomes, and persists the evaluation lock and audit IDs before evaluation dispatch. It logs raw response digests, usage and endpoint latency for paired calls. [`local_metrics.py`](prospective-trial/local_metrics.py) distinguishes actual paired collection from frozen policy replays against an always-reference baseline. The local API ledger is separate from hardware and electricity.
+
 ## Running and verifying
 
 The supported environment is Python 3.12 with the versions in [`requirements.txt`](requirements.txt). Run the following from the project root.
@@ -46,6 +48,8 @@ The supported environment is Python 3.12 with the versions in [`requirements.txt
 ```sh
 python verify.py
 python verify.py --pdf
+python prospective-trial/local_trial.py --dry-run
+python prospective-trial/local_trial.py
 python prospective-trial/demo.py /tmp/routing-trial-demo
 python prospective-trial/plan_audit.py prospective-trial/audit-scenario.example.json
 ```

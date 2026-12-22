@@ -24,7 +24,11 @@ def verify(build_pdf=False):
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        research = shutil.copytree(ROOT / "research", work / "research")
+        research_source = ROOT / "research"
+        research = shutil.copytree(
+            research_source, work / "research",
+            ignore=lambda directory, _: {"data"} if Path(directory) == research_source else set(),
+        )
         trial = shutil.copytree(ROOT / "prospective-trial", work / "trial")
 
         def run(cwd, *argv):

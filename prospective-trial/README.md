@@ -1,6 +1,6 @@
 # Prospective Routing Trial Kit
 
-This kit prepares a one-batch paired shadow trial on newly collected prompts. It freezes the comparison, validates dispatch and scoring records, and reports whether prespecified accuracy and cost criteria pass. It makes no network, model or billing calls. The synthetic fixture exercises the workflow without establishing any real performance claim.
+This kit prepares a one-batch paired shadow trial on newly collected prompts. It freezes the comparison, validates dispatch and scoring records, and reports whether prespecified accuracy and cost criteria pass. The core verifier consumes local files. The pinned local runner can generate paired responses over loopback with a $0 API cap. The synthetic fixture exercises the workflow without establishing any real performance claim.
 
 ## Quick check
 
@@ -14,6 +14,17 @@ python plan_audit.py audit-scenario.example.json
 ```
 
 The demo creates a complete synthetic example, including plan, manifest, endpoint receipts and ledger. Choose a new output directory each time. Example costs and endpoint versions are fictional.
+
+## Run the pinned local trial
+
+From the repository root, provision the pinned BBEH inputs, historical prompt index, Qwen GGUF files and Vulkan runtime described in [Trial preparation](../docs/TRIAL-PREPARATION.md). Then run:
+
+```sh
+python prospective-trial/local_trial.py --dry-run
+python prospective-trial/local_trial.py
+```
+
+The launcher verifies the packaged cohort and pinned assets. It uses a fixed run directory, loopback-only generation, durable request reservations and zero retries. The cap is 760 generations with a maximum 3,112,960 combined tokens and $0 in API charges. It fits the rankers on development outcomes, records pilot assignments before pilot collection, and locks evaluation assignments before evaluation generation. It produces paired receipts and grades, a per-prompt local API ledger, and a comparative report. An unresolved reservation halts resume without resending that request. [Local trial results](../results.md)
 
 ## Register the design
 

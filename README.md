@@ -1,36 +1,48 @@
 # Task-Aware LLM Routing
 
-This release packages the fixed-budget research supplement and prospective paired trial kit. It includes source code, tests, reported outputs, LaTeX and references. It makes no paid model calls.
+A reproducible system for comparing fixed-budget LLM routing policies. It fits task-specific TF-IDF ridge rankers, freezes each policy’s assignments before evaluation, and replays those selections against paired model responses. The local workflow covers development, pilot, and evaluation. Separate offline experiments cover RouteLLM and RouterBench.
 
-## Contents
+## Headline results
 
-| Path | What's inside |
-|---|---|
-| `research/` | RouteLLM fixed-call replay, RouterBench planned-spend comparison, raw derived CSVs and tests |
-| `research/defense.tex` | Complete LaTeX source for the budget and accuracy supplement |
-| `research/references.bib` | BibTeX records for reuse. The delivered manuscript also embeds the references for a PDFLaTeX-only build. |
-| `research/CLAIMS.md`, `research/related-work.md` | Revised claims and prior-work audit |
-| `prospective-trial/` | Trial freeze and analysis tools, cost ledger, accuracy bounds, synthetic demo, schema and runbook |
-| `docs/TODO.md` | Prioritized checklist for the fresh-prompt trial and submission |
-| `verify.py` | From-scratch verification of the packaged results and build |
+The live local trial evaluated 160 BBEH prompts with Qwen2.5-Instruct 1.5B as the reference and 0.5B as the alternate. Both routing policies sent exactly 80 evaluation prompts to the alternate and produced identical assignments.
 
-## Start here
+| On the fixed evaluation batch | Always-reference | Either router |
+| --- | ---: | ---: |
+| Correct answers | 15/160 (9.375%) | 14/160 (8.75%) |
+| Accuracy retention | 100% | 93.33% |
+| Selected endpoint p50 / p95 | 1.934 s / 2.753 s | 1.697 s / 2.716 s |
+| Selected tokens | 137,883 | 139,592 |
+| API charges | $0 | $0 |
 
-Use Python 3.12. Install TeX Live with LaTeX and Latin Modern fonts to rebuild the supplement PDF.
+Routing reduced median endpoint latency by **12.25%** and used **1.24% more tokens**. The routers lost one reference success, and neither improved on the other. The frozen trial returned `retain_incumbent`. See the task breakdown, scope, and separate offline comparisons in [results.md](results.md).
+
+## Quickstart
+
+Use Python 3.12 with the dependencies in [requirements.txt](requirements.txt).
+
+**Offline verification**
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python verify.py --pdf
+python verify.py
 ```
 
-The verifier stages a temporary copy, checks all release hashes, runs the research and prospective trial unit tests, regenerates the tables from included CSVs, and runs the synthetic trial. The optional PDF build also runs inside the temporary copy. To rebuild a PDF in the working copy, use the instructions in [the research README](research/README.md).
+This checks release hashes, runs the unit tests and synthetic fixture, and regenerates the two manuscript tables. `python verify.py --pdf` also builds the supplement when PDFLaTeX and Latin Modern are installed.
 
-## Refit from source
+**Live local trial**
 
-The [research README](research/README.md) documents the pinned RouteLLM input. The [RouterBench README](research/routerbench/README.md) gives the large public input URL, expected integrity checks and the replay command. The public source archives are fetched separately. The ZIP contains their derived results and all code needed to regenerate them. No checkpoint or API credentials are required for these offline replays.
+Stage the pinned sources and historical prompt index under `research/data/bbeh/`. Stage both Qwen GGUFs and the b13368 Linux Vulkan runner under `research/data/local-models/`. The published assets, expected layout, and index-generation command are in [Trial preparation](docs/TRIAL-PREPARATION.md). The measured configuration uses an NVIDIA GPU exposed to llama.cpp as `Vulkan1`.
 
-## Scope of the release
+```sh
+python prospective-trial/local_trial.py --dry-run
+python prospective-trial/local_trial.py
+```
 
-The original v4 paper source and code were stored on an unavailable cloud instance and are absent here. The complete LaTeX source in this release is for the follow-up budget and accuracy supplement. The prospective code has been exercised on synthetic data. A live trial still requires a licensed fresh prompt source, pinned services and an authorized budget.
+The dry run verifies inputs and prints the request and token ceilings. The live command runs development, pilot and evaluation with a cap of 760 localhost generations and $0 API spend. It saves the evaluation lock before issuing evaluation requests. Results, the cost ledger, and per-call receipts go to `research/data/bbeh/local-trial-20261222/`. The same command resumes from completed calls and stops for reconciliation if a reservation lacks a terminal receipt.
+
+## Architecture
+
+The local runner verifies the cohort and model artifacts, captures paired development outcomes, fits signed-loss and gross-loss ridge rankers, measures pilot disagreement, and locks the evaluation scores and assignments. It then joins both endpoint responses against the frozen decisions to measure paired accuracy and selected endpoint usage. The offline RouteLLM replay matches alternate-call counts. The RouterBench replay matches rounded predicted savings buckets. [Architecture and data flow](architecture.md)
+
+## Historical context and scope
+
+The original v4 source and checkpoint kit were stored on an unavailable cloud instance. The bundled LaTeX is the later supplement, and its newly fitted comparisons have their own provenance. The prospective Qwen results apply to a fixed public cohort with documented overlap coverage. The project’s evidence spans offline replays and an accuracy-only local trial. [Research supplement](research/README.md) · [Remaining work](docs/TODO.md)
