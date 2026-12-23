@@ -6,6 +6,18 @@ A reproducible system for comparing fixed-budget LLM routing policies. It fits t
 
 ## Headline results
 
+### Latest ARC-Challenge evaluation
+
+| Policy on 200 test questions | Correct answers | Accuracy |
+| --- | ---: | ---: |
+| Always reference (1.5B) | 140/200 | 70.0% |
+| Always alternate (0.5B) | 59/200 | 29.5% |
+| Either TF-IDF ridge router at 50% offload | 101/200 | 50.5% |
+
+The probe and full run used 840 localhost calls at $0 in API charges. The full report includes the five-budget sweep and explains the GPU timing change during collection. [ARC-Challenge results](results.md#local-arc-challenge-held-out-evaluation)
+
+### Earlier BBEH trial
+
 The live local trial evaluated 160 BBEH prompts with Qwen2.5-Instruct 1.5B as the reference and 0.5B as the alternate. Both routing policies sent exactly 80 evaluation prompts to the alternate and produced identical assignments.
 
 | On the fixed evaluation batch | Always-reference | Either router |
@@ -21,8 +33,6 @@ Routing reduced median endpoint latency by **12.25%** and used **1.24% more toke
 A retrospective replay of the same Qwen receipts gives **9.0625% expected accuracy** for uniform random routing at 80 alternate calls and a **9.375% hindsight oracle ceiling**. The paired accuracy difference has a bootstrap 95% interval of **[−1.875, 0] pp** and exact McNemar **p = 1.00**. A development-trained token penalty saved 250 tokens versus the frozen routers while retaining 93.33% of reference accuracy. Total usage remained 1.06% above always-reference. [Replay results and methods](results.md#retrospective-replay-of-the-qwen-receipts)
 
 A separate **80-call local reserve pilot** tested whether a brief rationale helps on the same two checkpoints. At a 512-token completion limit, each model scored 2/20 with answer-only prompts. Reasoning scored 1/20 on the 1.5B model and 0/20 on the 0.5B. [Reserve pilot results](results.md#local-reserve-pilot-on-answer-format)
-
-On a separate **200-question ARC-Challenge evaluation**, the 1.5B model scored 140/200 (70.0%) and the 0.5B model scored 59/200 (29.5%). Both rankers scored 101/200 (50.5%) at the primary 50% offload quota. The probe and full run used 840 localhost calls at $0 in API charges. [ARC results and five-budget sweep](results.md#local-arc-challenge-held-out-evaluation)
 
 ## Quickstart
 
