@@ -1,0 +1,63 @@
+{
+  "api_cost_micros": 0,
+  "archive_sha256": "6d2d5ab50b2ceec6ba5f79c921be77cf2de712ea25a2b3f4fff3acc101cecfa0",
+  "cohort_sha256": "83b4e9ebf56159037f6ca4b959de087372387022aadb6063457e5b1b1a9e54fc",
+  "generation_calls": 40,
+  "historical_routerbench_normalized_stem_overlap": {
+    "test": [
+      1172,
+      1172
+    ],
+    "train": [
+      6,
+      1119
+    ],
+    "validation": [
+      298,
+      299
+    ]
+  },
+  "measurement_scope": "20 ARC-Challenge validation prompts, 40 local requests, fixed-cohort calibration",
+  "models": {
+    "alternate": {
+      "accuracy_pct": 30.0,
+      "completion_tokens": 101,
+      "correct": 6,
+      "failures": 0,
+      "invalid_format": 8,
+      "p50_ms": 5903.749611,
+      "p95_ms": 9176.868133,
+      "prompt_tokens": 2413,
+      "truncated": 0
+    },
+    "reference": {
+      "accuracy_pct": 60.0,
+      "completion_tokens": 44,
+      "correct": 12,
+      "failures": 0,
+      "invalid_format": 1,
+      "p50_ms": 12658.750599,
+      "p95_ms": 17894.451618,
+      "prompt_tokens": 2413,
+      "truncated": 0
+    }
+  },
+  "paired_correctness": {
+    "alternate_only": 1,
+    "both_correct": 5,
+    "both_wrong": 7,
+    "reference_only": 7
+  },
+  "probe": {
+    "correct": {
+      "alternate": 6,
+      "reference": 12
+    },
+    "minimum_reference_correct": 10,
+    "minimum_reference_minus_alternate_correct": 3,
+    "passed": true,
+    "prompt_count": 20,
+    "reference_minus_alternate_correct": 6
+  },
+  "protocol_sha256": "bbc24431ef6d47d5e4a5dc46218220f9a3c5f666e72b0b93d0734fb1b1667dd2"
+}

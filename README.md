@@ -22,6 +22,8 @@ A retrospective replay of the same Qwen receipts gives **9.0625% expected accura
 
 A separate **80-call local reserve pilot** tested whether a brief rationale helps on the same two checkpoints. At a 512-token completion limit, each model scored 2/20 with answer-only prompts. Reasoning scored 1/20 on the 1.5B model and 0/20 on the 0.5B. [Reserve pilot results](results.md#local-reserve-pilot-on-answer-format)
 
+On a separate **200-question ARC-Challenge evaluation**, the 1.5B model scored 140/200 (70.0%) and the 0.5B model scored 59/200 (29.5%). Both rankers scored 101/200 (50.5%) at the primary 50% offload quota. The probe and full run used 840 localhost calls at $0 in API charges. [ARC results and five-budget sweep](results.md#local-arc-challenge-held-out-evaluation)
+
 ## Quickstart
 
 Use Python 3.12 with the dependencies in [requirements.txt](requirements.txt).

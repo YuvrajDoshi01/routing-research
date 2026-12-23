@@ -76,6 +76,50 @@ Invalid-format and truncation counts can overlap. A truncated response scores as
 
 These results describe the specified prompts, parser and token allowance. Endpoint latency excludes server startup. See the [aggregate report](prospective-trial/bbeh-reasoning-pilot-results.json) and [reproduction steps](prospective-trial/README.md#replay-the-reserve-prompt-format-pilot).
 
+## Local ARC-Challenge calibration probe
+
+The probe used 20 paired validation questions. The 1.5B reference answered **12/20 (60%)** correctly and the 0.5B alternate answered **6/20 (30%)**. The six-answer lead cleared the gate of at least 10 correct reference answers and a lead of at least three. Both models were correct on five questions, only the reference on seven, only the alternate on one, and neither on seven.
+
+| Local checkpoint | Correct | Invalid answer format | Measured tokens | Endpoint p50 / p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen2.5-Instruct 1.5B | 12/20 | 1 | 2,457 | 12,658.75 / 17,894.45 ms |
+| Qwen2.5-Instruct 0.5B | 6/20 | 8 | 2,514 | 5,903.75 / 9,176.87 ms |
+
+The 40 localhost calls had zero endpoint failures, zero truncated responses and $0 in API charges. The exact-letter rubric scores invalid formats as incorrect. These results cover the calibration cohort. The held-out evaluation is reported below. ARC-Challenge stems match historical RouterBench prompts for 298/299 validation rows and 1,172/1,172 test rows. See the [verified probe report](prospective-trial/arc-probe-results.json) and [reproduction steps](prospective-trial/README.md#run-the-arc-challenge-calibration-probe).
+
+## Local ARC-Challenge held-out evaluation
+
+The fixed ARC-Challenge run completed all 840 authorized localhost generations: 40 probe, 320 development, 80 pilot, and 400 evaluation calls. All stages had zero terminal failures and $0 in API charges, with 99,119 measured prompt and completion tokens. The runner fit both policies on 160 training questions and froze assignments at all five quotas before collecting paired responses on 200 test questions. Each test response was reused across quotas. The official test stems all match historical RouterBench questions, so these are new local model measurements on a previously used benchmark.
+
+| Endpoint policy | Correct | Selected tokens | Observed p50 / p95 (ms) |
+| --- | ---: | ---: | ---: |
+| Always reference (1.5B) | 140/200 (70%) | 23,591 | 12,526.40 / 17,886.61 |
+| Always alternate (0.5B) | 59/200 (29.5%) | 23,923 | 155.26 / 277.34 |
+
+Both endpoints answered 50 questions correctly. The reference alone was correct on 90 questions, the alternate alone on nine, and both missed 51. There were six invalid answer formats on the reference and 45 on the alternate. Both counts include only evaluation responses.
+
+| Alternate-call quota (calls) | Signed accuracy | Gross accuracy | Uniform random expected accuracy | Quota oracle accuracy | Signed / gross selected tokens | Uniform random expected tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10% (20) | 64.5% | 65% | 65.95% | 74.5% | 23,626 / 23,635 | 23,624.2 |
+| 25% (50) | 59.5% | 56.5% | 59.875% | 74.5% | 23,671 / 23,676 | 23,674 |
+| 50% (100) | 50.5% | 50.5% | 49.75% | 74.5% | 23,717 / 23,748 | 23,757 |
+| 75% (150) | 39% | 39.5% | 39.625% | 54.5% | 23,793 / 23,840 | 23,840 |
+| 90% (180) | 32% | 33.5% | 33.55% | 39.5% | 23,889 / 23,883 | 23,889.8 |
+
+| Alternate-call quota | Signed p50 / p95 (ms) | Gross p50 / p95 (ms) | Uniform random expected p50 / p95 (ms) |
+| --- | ---: | ---: | ---: |
+| 10% | 12,515.66 / 17,886.60 | 12,510.02 / 17,886.60 | 12,496.98 / 17,884.75 |
+| 25% | 12,449.12 / 17,883.14 | 12,438.79 / 17,883.14 | 8,848.12 / 17,865.58 |
+| 50% | 355.76 / 17,806.78 | 355.76 / 17,804.42 | 348.16 / 17,792.33 |
+| 75% | 160.96 / 17,756.44 | 161.98 / 17,756.44 | 162.60 / 14,552.05 |
+| 90% | 157.54 / 12,528.49 | 157.54 / 12,616.93 | 157.75 / 11,792.73 |
+
+At the primary 50% quota, both rankers scored 101/200 (50.5%) and retained 72.14% of the reference accuracy. They made different assignments on 24 questions. Gross minus signed accuracy was 0.0 percentage points, with seven wins, seven losses, an exact two-sided McNemar p-value of 1.0, and a paired bootstrap 95% interval of [−3.5, +3.5] percentage points. Each ranker scored 19.5 points below always-reference, with six wins and 45 losses (paired bootstrap 95% interval [−26.0, −13.0], exact McNemar p = 1.83 × 10⁻⁸). The bootstrap holds the frozen assignments fixed. The other quotas are exploratory.
+
+At 50% offload, uniform random routing averaged 49.75% accuracy. An oracle with access to both evaluation grades reached 74.5%, the same as the unconstrained oracle. Among the measured deployable policies in the sweep (two fixed and ten learned), always-reference was the only nondominated point for accuracy versus selected tokens. All policies used $0 of API charges, so percentage dollar savings are undefined. Hardware and electricity costs were unmetered.
+
+The latency table replays elapsed times from the saved endpoint receipts. The checkpoints ran serially under different observed timing conditions, and GPU telemetry earlier in collection recorded throttling at 75 MHz. Of the 200 reference calls, 136 took at least one second. All 200 alternate calls finished in under one second. These elapsed times describe the saved run and cannot establish a controlled speedup. See the [verified sweep report](prospective-trial/arc-sweep-results.json) for all pairwise comparisons and observational Pareto frontiers. The [Pareto figure](prospective-trial/arc-pareto.svg) plots the measured and expected operating points.
+
 ## Future Gemini collection
 
 The [Gemini runner](prospective-trial/gemini_trial.py) prepares a paired Pro/Flash collection. The current evidence contains zero Gemini generations and $0 Gemini spend. A future disjoint pilot can measure whether both endpoints score above the Qwen trial floor and whether their errors differ before an evaluation is locked. [Runner setup](prospective-trial/README.md#prepare-a-gemini-proflash-collection)

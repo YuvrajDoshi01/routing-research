@@ -37,6 +37,26 @@ python prospective-trial/bbeh_reasoning_pilot.py
 
 The run saves a frozen protocol, paired receipts, and a report under `research/data/bbeh/local-reasoning-pilot/`. The endpoint runtime is the same pinned loopback setup described above. Reusing the command resumes only slots with no reservation. A reservation without a terminal response stops the run. The reserve prompts are now an exploratory cohort for this project.
 
+## Run the ARC-Challenge calibration probe
+
+Save the [AllenAI ARC archive](https://s3-us-west-2.amazonaws.com/ai2-website/data/ARC-V1-Feb2018.zip) as `research/data/arc-challenge/source/ARC-V1-Feb2018.zip` in the ignored data directory. The runner checks SHA-256 `6d2d5ab50b2ceec6ba5f79c921be77cf2de712ea25a2b3f4fff3acc101cecfa0` and verifies the pinned local model artifacts.
+
+```sh
+python prospective-trial/arc_trial.py --dry-run
+python prospective-trial/arc_trial.py --probe
+```
+
+The probe runs both local models on the same 20 validation questions. The full-run gate requires at least 10 correct reference answers and a lead of at least three correct answers over the alternate. If the gate passes, run:
+
+```sh
+python prospective-trial/arc_trial.py --run
+python prospective-trial/arc_sweep.py
+```
+
+The full run uses 160 training questions for development, 40 additional validation questions for the pilot, and 200 test questions for evaluation. The sweep uses the saved evaluation pairs across five alternate-call budgets. Model inference runs on localhost with $0 API spend.
+
+Normalized ARC-Challenge question stems match RouterBench for 6 of 1,119 train rows, 298 of 299 validation rows, and 1,172 of 1,172 test rows. The local measurements use an existing benchmark and newly generated responses. [Historical benchmark source](https://github.com/withmartian/routerbench)
+
 ## Prepare a Gemini Pro/Flash collection
 
 The collector uses Gemini Developer API text requests to `gemini-3.1-pro-preview` and `gemini-3.8-flash`. Start with a disjoint pilot manifest with columns `prompt_id,task,prompt` and one unique ID per row. Include the answer-format instruction in `prompt` and keep grading targets in a separate local file. Freeze source and grading rules separately from this collection script. [Google model catalog](https://aistudio.google.com/docs/models)
