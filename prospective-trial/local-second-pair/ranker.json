@@ -1,0 +1,23 @@
+{
+  "primary": "signed character TF-IDF ridge",
+  "secondary": [
+    "gross character TF-IDF ridge",
+    "RouteLLM similarity-weighted ranking adaptation"
+  ],
+  "fit_split": "development only",
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 2,
+    "max_features": 50000
+  },
+  "ridge": {
+    "alpha": 1,
+    "solver": "lsqr"
+  },
+  "selections": "lowest score first; ties ascending prompt ID; quotas fixed within task",
+  "implementation": "prospective-trial/routing_comparison.py"
+}

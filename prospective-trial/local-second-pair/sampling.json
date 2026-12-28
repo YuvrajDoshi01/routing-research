@@ -1,0 +1,20 @@
+{
+  "source": "TIGER-Lab/MMLU-Pro pinned test parquet",
+  "source_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "stages": "first screened 80 development and next 30 pilot per task in preregistered hash order; remaining screened untouched evaluation pool",
+  "candidate_sizes_per_task": [
+    60,
+    100,
+    150,
+    200,
+    250,
+    290
+  ],
+  "primary_fraction": "1/2",
+  "alpha": 0.05,
+  "target_effect_pp": 2,
+  "planning_interval_halfwidth_pp": 1.5,
+  "min_power": 0.8,
+  "bootstrap_seed": 20261228,
+  "evaluation_bootstrap_repetitions": 20000
+}
