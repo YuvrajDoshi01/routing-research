@@ -1,6 +1,6 @@
 # Task-aware LLM routing architecture
 
-This Python research package compares policies that send a fixed share of a prompt batch to an alternate model. It measures pooled and task-level accuracy, counts correct answers lost and rescued, and examines how planned and observed costs differ. The release contains retrospective experiments and a prospective trial harness. The prospective harness supports either the pinned local collector and deterministic grader or externally supplied receipts and grades.
+This Python research package compares policies that send a fixed share of a prompt batch to an alternate model. It measures pooled and task-level accuracy, counts correct answers lost and rescued, and examines how planned and observed costs differ. The release contains retrospective experiments and a prospective trial harness. The prospective harness supports the pinned local collector and deterministic grader, or externally supplied receipts and grades. A separate fixed-quota confirmation protocol uses independent splits and complete paired evaluation grades.
 
 ## Data flow
 
@@ -13,6 +13,10 @@ flowchart TD
     E --> G[LaTeX table generator]
     F --> G
     G --> H[Research supplement PDF]
+    N[Disjoint splits and paired development grades] --> O[Score pilot and size evaluation]
+    O --> P[Freeze roster, evaluation sizes and quotas]
+    P --> Q[Analyze complete paired grades]
+    Q --> R[Primary fixed-quota interval and descriptive policy results]
     I[Registered plan, scored manifest and overlap index] --> J[Freeze assignments and draw audit IDs]
     J --> K[Paired local or external collection and grading]
     J --> L[Analyze frozen trial]
@@ -31,6 +35,10 @@ flowchart TD
 Both replays compare a **signed** training target, reference correctness minus alternate correctness, with a **gross** target, the positive part of that difference. Smaller scores get priority for the alternate. The RouteLLM replay crosses each policy's per-task call counts with the other's within-task ordering to measure how each contributes to the observed difference. It also simulates outcome audits by sampling prompts where the policies selected different endpoints.
 
 ## Prospective trial
+
+The independent confirmation uses [the version-2 split lock](prospective-trial/README.md#plan-a-fixed-quota-confirmation). `split_audit.py` verifies overlap and artifact hashes, fits the signed and gross ridge and RouteLLM SW score rules on development pairs, and checks the registered design against the disjoint pilot grades and sizing settings. The lock freezes the integer task quotas, task-only allocation, scoring and tie rules, assignments, and primary inference settings before evaluation dispatch. `routing_comparison.py` verifies the registered lock digest and the paired grade provenance. It compares signed ridge with expected uniform within-task random routing at equal task weights, and resamples whole paired prompts within task at fixed quotas for the primary interval. The other policies are prespecified descriptive comparisons. The hindsight quota oracle consumes paired evaluation grades during analysis.
+
+The legacy paired-audit path uses the following workflow.
 
 1. **Register and freeze.** [`trial.py freeze`](prospective-trial/trial.py) consumes a plan, a scored prompt manifest, and a historical normalized prompt-hash index. It records artifact and toolchain digests, applies the same integer alternate-call quota to both policies, and randomly samples from their assignment disagreements within each task. It writes a lock and audit-ID CSV. For a cost comparison it also checks pre-dispatch reserves against the per-policy and paired-collection caps.
 2. **Collect and score.** An external runner executes both registered endpoint versions for every prompt. An external grader produces binary correctness for each frozen audit ID. Terminal failures count as incorrect. The [schema](prospective-trial/SCHEMA.md) specifies receipts, scores, and ledger rows.

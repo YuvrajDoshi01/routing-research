@@ -57,7 +57,7 @@ The full run uses 160 training questions for development, 40 additional validati
 
 Normalized ARC-Challenge question stems match RouterBench for 6 of 1,119 train rows, 298 of 299 validation rows, and 1,172 of 1,172 test rows. The local measurements use an existing benchmark and newly generated responses. [Historical benchmark source](https://github.com/withmartian/routerbench)
 
-## Reproduce the headline comparison
+## Reproduce the retrospective routing comparison
 
 From the repository root, run the generator against the bundled BBEH and ARC-Challenge aggregate replays.
 
@@ -92,40 +92,68 @@ This validates receipts and applies the frozen Qwen routing choices to the saved
 
 ## Plan a fixed-quota confirmation
 
-Verify that the prompt manifests are disjoint with the split audit below before scoring the pilot. The sizing command accepts a scores-only pilot manifest and checks for overlapping IDs. Score the pilot with the single frozen learned router and collect paired binary grades. The score CSV has `prompt_id,task,candidate_score` columns. The grades JSON maps each pilot ID to an object with integer `reference` and `alternate` grades. From the repository root, screen within-task score predictability and compare candidate evaluation sizes.
+The new independent study is unrun. Signed ridge versus expected uniform within-task random routing is the sole primary comparison, at one registered quota design and with equal task weights. Report the six preregistered policies together. Gross ridge, RouteLLM SW, task-only allocation, the hindsight oracle, and any other quota designs are prespecified descriptive comparisons.
 
-```sh
-python prospective-trial/pilot_sizing.py --pilot-scores pilot-scores.csv \
-  --pilot-grades pilot-grades.json --development development.csv \
-  --evaluation evaluation.csv --sizes 100 200 400 --quota 1/2
-```
+| Policy | Registered allocation |
+| --- | --- |
+| Signed ridge | Fits reference correctness minus alternate correctness on development data and sends the lowest scores within each task to the alternate. |
+| Matched random | Computes the exact expected accuracy from uniform selection at signed ridge's integer quota within each task. |
+| Gross ridge | Fits the positive part of reference correctness minus alternate correctness on development data. Ranks within the same task quotas. |
+| RouteLLM SW adaptation | Uses development-fitted character TF-IDF similarities to weight discordant development preferences. Ranks within the same task quotas. |
+| Task-only | Uses the same total alternate-call quota. Allocates calls to tasks in descending order of the development mean paired gain divided by the evaluation task size, breaking ties by task name and filling each task up to its evaluation size. Computes the exact uniform expectation at those task counts. |
+| Quota oracle | Uses the same task quotas as signed ridge. Freeze the rule of highest alternate-minus-reference correctness first and prompt ID for ties. Apply it only after evaluation grades are available. |
 
-Each size applies per task. Use `--designs` for a JSON list of candidate task maps with explicit integer `n` and `alternate_calls` per task. The planner resamples whole paired prompts within task and compares the frozen ranking rule with expected uniform within-task random routing at the same integer quotas. The default planning targets are a +2 percentage-point effect, a 1.5-point interval half-width, and 80% power. Review the pilot signal and planning assumptions before freezing the evaluation design. Overlapping splits do not provide independent planning replicates.
+### Audit the splits and score the pilot
 
-## Audit split integrity and freeze the comparison
-
-Run the cross-split audit on prompt manifests before finalizing a design. It records canonical exact matches and character-trigram similarity flags for review. Use `--archived arc` or `--archived bbeh` with `audit` to reconstruct the pinned local cohorts when their source data is staged.
+Use independent development, pilot, and evaluation prompts. Pin the endpoint revisions, grader, answer keys, parsing, normalization, terminal-failure handling and runner settings before collecting pilot or evaluation outcomes. Each manifest has `prompt_id,task,prompt` columns and may include `source_id`. Keep answers and grades in separate files. Run the cross-split audit before pilot scoring. The fresh lock rejects duplicate IDs and normalized exact prompt matches. Review the character-trigram near matches before registering the study. The lock records those findings. The archive presets reconstruct historical cohorts when the source data is staged.
 
 ```sh
 python prospective-trial/split_audit.py audit \
   --split development=development.csv --split pilot=pilot.csv --split evaluation=evaluation.csv
+python prospective-trial/split_audit.py score-pilot confirmatory-plan.json pilot-scores.csv \
+  --split development=development.csv --split pilot=pilot.csv
 ```
 
-The companion lock rejects overlapping IDs and exact normalized prompt matches. It records cross-split near matches for review, pins artifact hashes, and freezes each evaluation prompt’s endpoint selection. Use this plan structure with the actual versions, task names, sample sizes, and quotas. Each artifact path is relative to the plan. Replace the digest placeholders with the corresponding SHA-256 values.
+Use the version-2 plan shown below. For `score-pilot`, supply the study identity, endpoint and grader identifiers, and the ranker, grader, runner, sampling, and development-grades artifacts. Add the pilot grades, pilot report and final design fields after sizing. The scoring command fits the rankers on the paired development grades and exports signed ridge as `incumbent_score`. Lower scores favor the alternate, with ties resolved by prompt ID. The development grades JSON contains `manifest_sha256`, `endpoint_versions`, `endpoint_sha256`, `grader_version`, `grader_sha256`, and `grades`. The `grades` object maps prompt IDs to objects with integer `reference` and `alternate` values of 0 or 1.
+
+### Check the pilot gate and size the evaluation
+
+Register the pilot gate and candidate quota rules before collecting pilot outcomes. For every live collection phase, calculate maximum estimated spend using the cost ledger in integer USD microdollars and obtain separate confirmation of the cap. Use the same grades envelope as development, with `manifest_sha256` set to the digest of the raw pilot manifest. The sizing command reads those paired binary grades from the `grades` field. Its report gives counts and shares within each task for reference-only, alternate-only, both-correct and both-wrong outcomes, plus within-task Spearman association between the alternate-oriented signed score and the paired correctness margin. Both correct is a tie with two correct endpoints. Both wrong is a tie with neither endpoint correct.
+
+```sh
+python prospective-trial/pilot_sizing.py --pilot-scores pilot-scores.csv \
+  --pilot-grades pilot-grades.json --development development.csv \
+  --evaluation evaluation.csv --sizes 100 200 400 --quota 1/2 \
+  --score-column incumbent_score --score-direction lower \
+  --sensitivity-repeats 10 > pilot-report.json
+```
+
+Each `--sizes` value applies per task, with the quota rounded down. Use `--designs` in place of `--sizes` and `--quota` to supply a JSON list of task maps with explicit integer `n` and `alternate_calls`. The proposed gate requires at least 20 paired prompts and five discordant pairs in each task, nonconstant scores and margins in each task, positive Spearman association in at least one task with an interior pilot quota, and a matched pilot gain of at least 2 percentage points. The planner resamples whole paired prompts within task, reapplies the signed ranking and integer quotas in each simulated sample and bootstrap replicate, and pools with equal task weights. Its default planning targets are a +2 percentage-point effect, a median 95% interval half-width of at most 1.5 points, and at least 80% approximate power. Sensitivity repeats resample the pilot records within each task and repeat the design simulation. Independent prompts supply the sampling units. Overlapping splits cannot be counted as independent replicates.
+
+### Freeze the confirmation and analyze paired grades
+
+Use a primary design that passed the pilot, precision and power gates. Register exact task sample sizes and integer alternate-call quotas strictly between zero and the task size for every design, with any design beyond the primary labeled descriptive. Give each design a distinct total alternate-call count. All designs use the same evaluation manifest and task sample sizes. Audit the final manifest and run sizing with that file to bind its digest to the pilot report. Use the same alpha and target gain for sizing and primary inference. The numeric values and design name in this example are illustrative. Replace the version identifiers, task names, artifact paths, and SHA-256 placeholders with the registered values. Artifact paths are relative to the plan.
 
 ```json
 {
+  "schema_version": 2,
   "trial_id": "routing-confirmation-v1",
   "endpoint_versions": {"reference": "reference-revision", "alternate": "alternate-revision"},
+  "endpoint_sha256": {"reference": "<reference digest>", "alternate": "<alternate digest>"},
   "grader_version": "grader-revision",
-  "score_column": "candidate_score",
-  "score_direction": "lower",
-  "tasks": {"task_name": {"n": 400, "alternate_calls": 200}},
+  "primary_design": "half-offload",
+  "designs": {"half-offload": {"task_name": {"n": 400, "alternate_calls": 200}}},
+  "primary_inference": {
+    "seed": 20261228, "repetitions": 2000, "alpha": 0.05, "smallest_worthwhile_gain_pp": 2.0
+  },
   "artifacts": {
-    "ranker": {"path": "ranker.json", "sha256": "<ranker digest>"},
+    "ranker": {"path": "ranker.json", "sha256": "<ranker provenance digest>"},
     "grader": {"path": "grader.py", "sha256": "<grader digest>"},
     "runner": {"path": "runner.py", "sha256": "<runner digest>"},
-    "sampling": {"path": "sampling.json", "sha256": "<sampling digest>"}
+    "sampling": {"path": "sampling.json", "sha256": "<sampling digest>"},
+    "development_grades": {"path": "development-grades.json", "sha256": "<development grades digest>"},
+    "pilot_grades": {"path": "pilot-grades.json", "sha256": "<pilot grades digest>"},
+    "pilot_report": {"path": "pilot-report.json", "sha256": "<pilot report digest>"}
   }
 }
 ```
@@ -138,14 +166,16 @@ python prospective-trial/split_audit.py check confirmatory-plan.json confirmator
   --split development=development.csv --split pilot=pilot.csv --split evaluation=evaluation.csv
 ```
 
-Register the lock digest before dispatch. After collecting and grading both endpoints on every evaluation prompt, compute the learned policy’s gain over expected uniform within-task random routing at the same quotas. The command reports the exact random-allocation variance conditional on the fixed evaluation cohort. The pilot planner resamples paired prompts to estimate precision and power.
+The lock pins the paired pilot evidence, artifacts, development-only scoring and allocation rules, and frozen evaluation selections. Freeze verifies grade provenance and recomputes eligibility for the registered primary design from the pinned pilot inputs and planning settings. Register the lock digest before evaluation dispatch.
+
+Collect and grade both endpoints on every evaluation prompt. Use the same grades envelope as development, with an additional `lock_sha256` field equal to the independently registered lock digest. Analyze the pairs with the locked roster and quotas.
 
 ```sh
 python prospective-trial/routing_comparison.py --lock confirmatory-lock.json \
   --lock-sha256 REGISTERED_DIGEST --manifest evaluation.csv --grades evaluation-grades.json
 ```
 
-Use `--assignment incumbent` for a legacy multi-policy lock when `incumbent` identifies the historical policy you want to analyze.
+The primary result is the equal-task signed-ridge gain over the exact matched-random expectation. The primary interval resamples paired prompt records within tasks, reranks and reapplies the registered quotas in each replicate. Random-allocation variance in the report describes rerandomizing assignments on the fixed evaluation cohort. The report gives `evaluation_discordant_pairs_by_task` across the evaluation cohort and descriptive `quota_oracle_minus_matched_random_pp` for each design. Both use evaluation grades once the lock is registered. Use `--assignment incumbent` to select the incumbent policy when analyzing a compatible historical multi-policy lock.
 
 ## Register the legacy paired-audit design
 

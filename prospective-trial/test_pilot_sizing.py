@@ -3,12 +3,13 @@ import csv
 import json
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
 import unittest
 
 import numpy as np
 
 from local_endpoint import encode, file_digest
-from pilot_sizing import paired_effect, pilot_groups, plan_sizes
+from pilot_sizing import main, paired_effect, pilot_groups, plan_sizes
 from split_audit import audit_splits, build_lock, verify_lock
 
 
@@ -28,6 +29,9 @@ class PilotSizingTest(unittest.TestCase):
         counts = np.array([[3, 0, 1], [0, 1, 3]])
         result = paired_effect(counts, n=4, quota=2, alternate_advantage=np.array([1, 0, -1]))
         np.testing.assert_allclose(result, [.25, .125])
+        np.testing.assert_array_equal(
+            paired_effect(counts, n=4, quota=2, alternate_advantage=np.array([0, 0, 0])), [0, 0]
+        )
 
     def test_signal_gate_and_sizing_are_reproducible(self):
         scores, grades = paired_pilot()
@@ -51,19 +55,92 @@ class PilotSizingTest(unittest.TestCase):
                               "candidate_score", "higher")
         report = plan_sizes(groups, [design(10000, 5000)], draws=48, bootstrap=48)
         self.assertEqual(report["status"], "pilot_gate_failed")
+        self.assertLess(report["task_signal"]["task"]["spearman_rho"], -.8)
         self.assertIsNotNone(report["smallest_candidate_meeting_sizing_targets"])
         self.assertIsNone(report["smallest_candidate_passing_all_gates"])
 
-    def test_sparse_or_constant_pilot_and_overlapping_ids(self):
+    def test_paired_outcome_counts_and_shares(self):
         scores, grades = paired_pilot()
-        with self.assertRaisesRegex(ValueError, "disjoint"):
-            pilot_groups(scores, grades, [scores[0]], [{"prompt_id": "e"}], "candidate_score")
+        for key in ("p01", "p03", "p10", "p19"):
+            grades[key] = {"reference": 1, "alternate": 1}
+        for key in ("p02", "p05", "p11", "p15", "p16"):
+            grades[key] = {"reference": 0, "alternate": 0}
+        groups = pilot_groups(scores, grades, [{"prompt_id": "d"}], [{"prompt_id": "e"}], "candidate_score")
+        report = plan_sizes(groups, [design(100, 50)], draws=10, bootstrap=10)
+        self.assertEqual(report["task_signal"]["task"]["paired_outcomes"], {
+            "reference_only": {"count": 5, "share": .25},
+            "alternate_only": {"count": 6, "share": .3},
+            "both_correct": {"count": 4, "share": .2},
+            "both_wrong": {"count": 5, "share": .25},
+            "tied": {"count": 9, "share": .45},
+        })
+        self.assertEqual(report["task_signal"]["task"]["pilot_n"], 20)
+        self.assertEqual(report["task_signal"]["task"]["discordant_pairs"], 11)
+        self.assertEqual(report["task_signal"]["task"]["discordance_rate"], .55)
+
+    def test_repeated_ids_are_rejected_in_manifests_and_planning_groups(self):
+        scores, grades = paired_pilot()
+        development = [{"prompt_id": "d"}]
+        evaluation = [{"prompt_id": "e"}]
+        for manifests in ((scores + scores[:1], development, evaluation),
+                          (scores, development * 2, evaluation),
+                          (scores, development, evaluation * 2)):
+            with self.assertRaisesRegex(ValueError, "unique"):
+                pilot_groups(manifests[0], grades, *manifests[1:], "candidate_score")
+        for dev, eval_ in ((scores[:1], evaluation), (development, scores[:1]), (development, development)):
+            with self.assertRaisesRegex(ValueError, "disjoint"):
+                pilot_groups(scores, grades, dev, eval_, "candidate_score")
+        groups = pilot_groups(scores, grades, development, evaluation, "candidate_score")
+        groups["other"] = groups["task"][:1]
+        with self.assertRaisesRegex(ValueError, "unique across tasks"):
+            plan_sizes(groups, [design(100, 50)])
+
+    def test_sparse_or_constant_pilot_fails_the_gate(self):
+        scores, grades = paired_pilot()
+        extra_scores = [dict(prompt_id=f"other-{i}", task="other", candidate_score=i) for i in range(20)]
+        extra_grades = {row["prompt_id"]: {"reference": 0, "alternate": 0} for row in extra_scores}
+        groups = pilot_groups(scores + extra_scores, grades | extra_grades,
+                              [{"prompt_id": "d"}], [{"prompt_id": "e"}], "candidate_score")
+        report = plan_sizes(groups, [design(100, 50) | {"other": {"n": 100, "alternate_calls": 50}}],
+                            draws=10, bootstrap=10)
+        self.assertEqual(report["status"], "insufficient_pilot")
+        self.assertEqual(report["candidates"][0]["pilot_gate"]["positively_aligned_tasks"], ["task"])
+        self.assertFalse(report["candidates"][0]["pilot_gate"]["passes"])
+        self.assertIsNone(report["task_signal"]["other"]["spearman_rho"])
+        self.assertEqual(report["task_signal"]["other"]["paired_outcomes"]["tied"]["count"], 20)
+        self.assertNotIn("simulated_power_at_target", report["candidates"][0])
         for row in scores:
             row["candidate_score"] = 0
         groups = pilot_groups(scores, grades, [{"prompt_id": "d"}], [{"prompt_id": "e"}], "candidate_score")
         report = plan_sizes(groups, [design(100, 50)], draws=10, bootstrap=10)
         self.assertEqual(report["status"], "insufficient_pilot")
         self.assertIsNone(report["task_signal"]["task"]["spearman_rho"])
+        self.assertEqual(report["task_signal"]["task"]["reason"], "constant score or correctness margin")
+        self.assertFalse(report["candidates"][0]["pilot_gate"]["passes"])
+
+    def test_fresh_cli_hashes_the_inputs_and_declares_score_orientation(self):
+        scores, grades = paired_pilot()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            paths = {name: root / name for name in ("pilot", "development", "evaluation", "pilot_grades")}
+            with paths["pilot"].open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=scores[0].keys())
+                writer.writeheader()
+                writer.writerows(scores)
+            paths["development"].write_text("prompt_id\nd\n")
+            paths["evaluation"].write_text("prompt_id\ne\n")
+            paths["pilot_grades"].write_text(json.dumps(grades))
+            args = ["pilot_sizing.py", "--pilot-scores", str(paths["pilot"]), "--development",
+                    str(paths["development"]), "--evaluation", str(paths["evaluation"]), "--pilot-grades",
+                    str(paths["pilot_grades"]), "--score-direction", "higher", "--sizes", "100", "--quota",
+                    "1/2", "--draws", "10", "--bootstrap", "10"]
+            with patch("sys.argv", args), patch("builtins.print") as output:
+                main()
+            report = json.loads(output.call_args.args[0])
+            self.assertEqual(report["pilot_inputs_sha256"], {name: file_digest(path) for name, path in paths.items()})
+            self.assertEqual(report["score_column"], "candidate_score")
+            self.assertEqual(report["score_direction"], "higher")
+            self.assertIn("negated for higher", report["score_orientation"])
 
 
 class SplitAuditTest(unittest.TestCase):

@@ -1,15 +1,29 @@
 """Plan a new fixed-quota study from already collected paired pilot outcomes."""
 import argparse
 from fractions import Fraction
+import hashlib
 import json
 import math
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 from scipy.stats import spearmanr
 
+from local_endpoint import file_digest
 from split_audit import archived_cohort
 from trial import indexed, read_rows
+
+
+class PilotPair(NamedTuple):
+    score: float
+    prompt_id: str
+    reference: int
+    alternate: int
+
+    @property
+    def alternate_advantage(self):
+        return self.alternate - self.reference
 
 
 def pilot_groups(scores, grades, development, evaluation, score_column, score_direction="lower"):
@@ -35,23 +49,31 @@ def pilot_groups(scores, grades, development, evaluation, score_column, score_di
         task = row["task"]
         if not math.isfinite(score) or not task or task.strip() != task:
             raise ValueError(f"Pilot prompt {key} must have a finite score and canonical task")
-        groups.setdefault(task, []).append((direction * score, key, grade["reference"] - grade["alternate"]))
+        groups.setdefault(task, []).append(PilotPair(direction * score, key, grade["reference"], grade["alternate"]))
     return {task: sorted(group) for task, group in sorted(groups.items())}
 
 
 def signal(group):
-    scores, _, margins = zip(*group)
-    discordant = sum(margin != 0 for margin in margins)
+    n = len(group)
+    scores = [pair.score for pair in group]
+    margins = [-pair.alternate_advantage for pair in group]
+    counts = dict.fromkeys(("reference_only", "alternate_only", "both_correct", "both_wrong"), 0)
+    outcome_names = (("both_wrong", "alternate_only"), ("reference_only", "both_correct"))
+    for pair in group:
+        counts[outcome_names[pair.reference][pair.alternate]] += 1
+    counts["tied"] = counts["both_correct"] + counts["both_wrong"]
+    discordant = counts["reference_only"] + counts["alternate_only"]
+    outcomes = {name: {"count": count, "share": count / n} for name, count in counts.items()}
     correlation = None
     reason = None
-    if len(group) < 20 or discordant < 5:
+    if n < 20 or discordant < 5:
         reason = "fewer than 20 paired prompts or 5 endpoint disagreements"
     elif len(set(scores)) < 2 or len(set(margins)) < 2:
         reason = "constant score or correctness margin"
     else:
         correlation = float(spearmanr(scores, margins).statistic)
-    return dict(pilot_n=len(group), discordant_pairs=discordant, discordance_rate=discordant / len(group),
-                spearman_rho=correlation,
+    return dict(pilot_n=n, discordant_pairs=discordant, discordance_rate=discordant / n,
+                paired_outcomes=outcomes, spearman_rho=correlation,
                 status="insufficient" if reason else "estimated", reason=reason)
 
 
@@ -75,9 +97,9 @@ def pilot_gate(groups, signals, design, alpha, bootstrap, seed, min_gain_pp):
         pilot_quotas[task] = quota
         rng = np.random.default_rng(np.random.SeedSequence([seed, index, n, quota, 0]))
         draws = rng.multinomial(n, np.full(n, 1 / n), size=bootstrap)
-        margins = -np.array([margin for _, _, margin in group])
-        pooled_gain += float(paired_effect(np.ones(n, dtype=int), n, quota, margins)) / len(groups)
-        pooled_draws += paired_effect(draws, n, quota, margins) / len(groups)
+        advantages = np.array([pair.alternate_advantage for pair in group])
+        pooled_gain += float(paired_effect(np.ones(n, dtype=int), n, quota, advantages)) / len(groups)
+        pooled_draws += paired_effect(draws, n, quota, advantages) / len(groups)
     gain_pp = 100 * pooled_gain
     aligned = [task for task, group in groups.items() if 0 < pilot_quotas[task] < len(group)
                and (signals[task]["spearman_rho"] or 0) > 0]
@@ -85,7 +107,8 @@ def pilot_gate(groups, signals, design, alpha, bootstrap, seed, min_gain_pp):
         "pilot_alternate_calls": pilot_quotas, "positively_aligned_tasks": aligned,
         "matched_pilot_gain_pp": gain_pp, "matched_pilot_interval_pp": (100 * percentile_interval(
             pooled_draws, alpha)).tolist(),
-        "passes": bool(aligned) and gain_pp >= min_gain_pp,
+        "passes": all(signal["status"] == "estimated" for signal in signals.values())
+        and bool(aligned) and gain_pp >= min_gain_pp,
     }
 
 
@@ -94,13 +117,13 @@ def simulate_design(groups, design, alpha, draws, bootstrap, seed, target_effect
     for index, (task, group) in enumerate(groups.items()):
         n, quota = design[task]["n"], design[task]["alternate_calls"]
         rng = np.random.default_rng(np.random.SeedSequence([seed, index, n, quota, 1]))
-        margins = -np.array([margin for _, _, margin in group])
-        # Counts represent whole paired records ordered by score and then prompt ID.
+        advantages = np.array([pair.alternate_advantage for pair in group])
+        # Multiplicities rerank the resampled pairs in score and prompt-ID order.
         sampled = rng.multinomial(n, np.full(len(group), 1 / len(group)), size=draws)
-        pooled += paired_effect(sampled, n, quota, margins) / len(groups)
+        pooled += paired_effect(sampled, n, quota, advantages) / len(groups)
         for replicate, sample in enumerate(sampled):
             boot = rng.multinomial(n, sample / n, size=bootstrap)
-            resampled[replicate] += paired_effect(boot, n, quota, margins) / len(groups)
+            resampled[replicate] += paired_effect(boot, n, quota, advantages) / len(groups)
 
     lower, upper = 100 * percentile_interval(resampled, alpha, axis=1)
     mean_gain_pp = 100 * float(pooled.mean())
@@ -135,7 +158,12 @@ def plan_sizes(groups, designs, *, target_effect_pp=2.0, half_width_pp=1.5, min_
     if (any(type(value) is not int or value < 2 for value in (draws, bootstrap))
             or any(type(value) is not int or value < 0 for value in (seed, sensitivity_repeats))):
         raise ValueError("Require at least two draws and bootstrap replicates, and a nonnegative seed and repeat count")
-    groups = dict(sorted(groups.items()))
+    if any(not group for group in groups.values()):
+        raise ValueError("Each pilot task must contain paired prompts")
+    prompt_ids = [pair.prompt_id for group in groups.values() for pair in group]
+    if len(set(prompt_ids)) != len(prompt_ids):
+        raise ValueError("Each pilot prompt ID must be unique across tasks")
+    groups = {task: sorted(group) for task, group in sorted(groups.items())}
     for design in designs:
         if set(design) != set(groups):
             raise ValueError("Every design must specify every pilot task")
@@ -171,20 +199,27 @@ def plan_sizes(groups, designs, *, target_effect_pp=2.0, half_width_pp=1.5, min_
         sensitivity = {"tasks": design, "repeats": sensitivity_analysis(
             groups, design, alpha, draws, bootstrap, seed, target_effect_pp, sensitivity_repeats)}
     return {
-        "status": status, "score_orientation": "Positive rho means "
-        "the alternate-oriented score aligns with alternate minus reference correctness.",
+        "status": status, "score_orientation": "Spearman rho correlates the score in routing order "
+        "(raw for lower, negated for higher) with reference minus alternate correctness. "
+        "Positive rho means scores that favor the alternate tend to identify prompts "
+        "where the alternate is more often correct than the reference.",
         "task_signal": signals, "candidates": results, "smallest_candidate_meeting_sizing_targets": winner,
         "smallest_candidate_passing_all_gates": eligible, "pilot_resampling_sensitivity": sensitivity,
         "planning_assumptions": {
             "method": "Simulate evaluation by resampling complete paired prompts within tasks. "
-            "Within each simulated evaluation, resample paired prompts again to obtain a percentile "
-            "interval and apply the exact task quotas in both stages. Pool with equal task weights. "
+            "Within each simulated evaluation, resample paired prompts again for a percentile interval. "
+            "Rerank the sampled prompts and apply exact integer task quotas in both stages. "
+            "Pool with equal task weights. "
             "Estimate power by shifting each lower endpoint by the target effect minus the mean "
             "simulated effect and counting positive shifted endpoints.",
             "pilot_gate": "Round each proposed quota share down on the pilot. Require the matched "
             "pilot gain to reach the target effect and at least one positive within-task Spearman rho "
-            "with a nontrivial pilot quota. Withhold sizing for any task with fewer than 20 paired "
-            "prompts or 5 endpoint disagreements or with constant scores or margins.",
+            "with a nontrivial pilot quota. Every task must have at least 20 paired prompts, "
+            "at least 5 endpoint disagreements, and nonconstant scores and margins.",
+            "paired_outcomes": "Shares use the number of unique paired prompts within each task. "
+            "Both correct is a tied-best outcome and both wrong is a tie with neither endpoint correct. "
+            "The observed pairs and their disagreement rates supply the empirical resampling "
+            "distribution. Each unique prompt contributes one paired record.",
             "scope": "Candidates are limited to the supplied grid. Estimates condition on the fitted "
             "router and pilot distributions and do not guarantee achieved precision or power.",
             "target_effect_pp": target_effect_pp, "half_width_pp": half_width_pp,
@@ -198,7 +233,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--archived", choices=("bbeh", "arc"), help="Use the pinned local pilot and its cohort")
     source.add_argument("--pilot-scores", type=Path, help="CSV with prompt_id, task and the score column")
-    parser.add_argument("--pilot-grades", type=Path, help="JSON mapping pilot IDs to binary reference/alternate grades")
+    parser.add_argument("--pilot-grades", type=Path, help="Paired pilot grades JSON, optionally wrapped with registered endpoint and grader identity")
     parser.add_argument("--development", type=Path, help="Development CSV with prompt_id")
     parser.add_argument("--evaluation", type=Path, help="Evaluation CSV with prompt_id")
     grid = parser.add_mutually_exclusive_group(required=True)
@@ -219,6 +254,7 @@ def main():
     parser.add_argument("--sensitivity-repeats", type=int, default=0,
                         help="Repeat simulation on resampled pilot data for the selected or largest design")
     args = parser.parse_args()
+    source_digests = None
     if args.archived:
         if any((args.pilot_grades, args.development, args.evaluation)):
             parser.error("Archived preset already pins grades and manifests")
@@ -233,8 +269,16 @@ def main():
     else:
         if not all((args.pilot_grades, args.development, args.evaluation)):
             parser.error("Supply pilot grades plus development and evaluation manifests")
-        scores, development, evaluation = map(read_rows, (args.pilot_scores, args.development, args.evaluation))
-        grades = json.loads(args.pilot_grades.read_text())
+        manifest_paths = {"pilot": args.pilot_scores, "development": args.development, "evaluation": args.evaluation}
+        source_digests = {name: file_digest(path) for name, path in manifest_paths.items()}
+        scores, development, evaluation = map(read_rows, manifest_paths.values())
+        if source_digests != {name: file_digest(path) for name, path in manifest_paths.items()}:
+            parser.error("A source manifest changed while it was being read")
+        grade_bytes = args.pilot_grades.read_bytes()
+        grades = json.loads(grade_bytes)
+        if isinstance(grades.get("manifest_sha256"), str):
+            grades = grades["grades"]
+        source_digests["pilot_grades"] = hashlib.sha256(grade_bytes).hexdigest()
     groups = pilot_groups(scores, grades, development, evaluation, args.score_column, args.score_direction)
     if args.sizes:
         if args.quota is None or not 0 < args.quota < 1:
@@ -249,6 +293,8 @@ def main():
                         min_power=args.min_power, alpha=args.alpha, draws=args.draws, bootstrap=args.bootstrap,
                         seed=args.seed, sensitivity_repeats=args.sensitivity_repeats)
     report.update(score_column=args.score_column, score_direction=args.score_direction)
+    if source_digests is not None:
+        report["pilot_inputs_sha256"] = source_digests
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
 
 

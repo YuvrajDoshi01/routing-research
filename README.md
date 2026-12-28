@@ -4,7 +4,7 @@
 
 A reproducible system for comparing fixed-budget LLM routing policies. It fits task-specific TF-IDF ridge rankers, freezes each policy’s assignments before evaluation, and replays those selections against paired model responses. The local workflow covers development, pilot, and evaluation. Separate offline experiments cover RouteLLM and RouterBench.
 
-## Headline results
+## Historical local results
 
 ### Latest ARC-Challenge evaluation
 
@@ -30,15 +30,21 @@ The live local trial evaluated 160 BBEH prompts with Qwen2.5-Instruct 1.5B as th
 
 Routing reduced median endpoint latency by **12.25%** and used **1.24% more tokens**. The routers lost one reference success, and neither improved on the other. The frozen trial returned `retain_incumbent`. See the task breakdown, scope, and separate offline comparisons in [results.md](results.md).
 
-The earlier replay of the same Qwen receipts gives **9.0625% expected accuracy** for uniform random routing at a global quota of 80 alternate calls, with task quotas free to vary. Its hindsight oracle ceiling is **9.375%**. The paired accuracy difference has a bootstrap 95% interval of **[−1.875, 0] pp** and exact McNemar **p = 1.00**. A development-trained token penalty saved 250 tokens versus the frozen routers while retaining 93.33% of reference accuracy. Total usage remained 1.06% above always-reference. [Replay results and methods](results.md#retrospective-replay-of-the-qwen-receipts)
+The earlier replay of the same Qwen receipts gives **9.0625% expected accuracy** for uniform random routing at a global quota of 80 alternate calls, with task quotas free to vary. Its hindsight oracle ceiling is **9.375%**. Against always using the reference, each learned router has a bootstrap 95% interval of **[−1.875, 0] pp** and exact McNemar **p = 1.00**. A development-trained token penalty saved 250 tokens versus the frozen routers while retaining 93.33% of reference accuracy. Total usage remained 1.06% above always-reference. [Replay results and methods](results.md#retrospective-replay-of-the-qwen-receipts)
 
 A separate **80-call local reserve pilot** tested whether a brief rationale helps on the same two checkpoints. At a 512-token completion limit, each model scored 2/20 with answer-only prompts. Reasoning scored 1/20 on the 1.5B model and 0/20 on the 0.5B. [Reserve pilot results](results.md#local-reserve-pilot-on-answer-format)
 
 ### Cross-policy replay
 
-The same saved Qwen responses support fixed-quota comparisons on the 160 BBEH evaluation prompts and the 200 ARC-Challenge test prompts. The [headline table](prospective-trial/headline-routing.md) reports task-only allocation, expected uniform within-task random routing, signed and gross ridge ordering, a local RouteLLM SW ranking adaptation, and a hindsight quota oracle. Within-task random routing at the signed router’s frozen task counts has **9.2969% expected accuracy** on BBEH. At 50% offload on ARC-Challenge, the matched expectation is **49.75%**, signed and gross ridge ordering each achieve **50.5%**, and the SW adaptation achieves **48.0%**. These retrospective comparisons are exploratory.
+The same saved Qwen responses support fixed-quota comparisons on the 160 BBEH evaluation prompts and the 200 ARC-Challenge test prompts. The [retrospective routing table](prospective-trial/headline-routing.md) reports task-only allocation, expected uniform within-task random routing, signed and gross ridge ordering, a local RouteLLM SW ranking adaptation, and a hindsight quota oracle. Within-task random routing at the signed router’s frozen task counts has **9.2969% expected accuracy** on BBEH. At 50% offload on ARC-Challenge, the matched expectation is **49.75%**, signed and gross ridge ordering each achieve **50.5%**, and the SW adaptation achieves **48.0%**. These retrospective comparisons are exploratory.
 
 ![Accuracy by alternate-call share for six routing policies on BBEH and ARC-Challenge](prospective-trial/headline-routing.svg)
+
+## Planned confirmation on independent prompts
+
+The new study is unrun. Its sole primary test compares signed ridge with expected uniform random routing at the same registered integer alternate-call quota within each task, with tasks weighted equally. The preregistered table also includes gross ridge, a development-only RouteLLM SW adaptation, a development-only task allocator at the same total alternate-call count, and a quota oracle whose rule is frozen before evaluation. The oracle uses paired grades only after collection.
+
+A disjoint pilot reports all four paired correctness outcomes and within-task score association. It informs the exact evaluation sample sizes and quotas using prompt-level simulations that rerank at fixed quotas. The protocol requires a frozen lock before evaluation dispatch and separate budget approval before any live collection. [Protocol and commands](prospective-trial/README.md#plan-a-fixed-quota-confirmation)
 
 ## Quickstart
 
@@ -50,7 +56,7 @@ Use Python 3.12 with the dependencies in [requirements.txt](requirements.txt).
 python verify.py
 ```
 
-This checks release hashes, runs the unit tests and synthetic fixture, and reproduces the two manuscript tables and the headline routing table and figure. `python verify.py --pdf` also builds the supplement when PDFLaTeX and Latin Modern are installed.
+This checks release hashes, runs the unit tests and synthetic fixture, and reproduces the two manuscript tables and the retrospective routing table and figure. `python verify.py --pdf` also builds the supplement when PDFLaTeX and Latin Modern are installed.
 
 **Live local trial**
 
@@ -85,4 +91,4 @@ The local runner verifies the cohort and model artifacts, captures paired develo
 
 ## Historical context and scope
 
-The original v4 source and checkpoint kit were stored on an unavailable cloud instance. The bundled LaTeX is the later supplement, and its newly fitted comparisons have their own provenance. The prospective Qwen results apply to a fixed public cohort with documented overlap coverage. The project’s evidence spans offline replays and an accuracy-only local trial. [Research supplement](research/README.md) · [Remaining work](docs/TODO.md)
+The original v4 source and checkpoint kit were stored on an unavailable cloud instance. The bundled LaTeX is the later supplement, and its newly fitted comparisons have their own provenance. The prospective Qwen results apply to a fixed public cohort with documented overlap coverage. The project’s completed evidence spans offline replays and accuracy-only local trials. The independent confirmation remains pending. [Research supplement](research/README.md) · [Remaining work](docs/TODO.md)
