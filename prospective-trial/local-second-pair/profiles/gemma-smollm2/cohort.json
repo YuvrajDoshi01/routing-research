@@ -1,0 +1,47 @@
+{
+  "study_id": "mmlu-pro-physics-psychology-gemma-smollm2",
+  "study_label": "MMLU-Pro physics/psychology Gemma and SmolLM2 local pair",
+  "exclusions": {
+    "duplicate_or_empty_source_stem": 14,
+    "recoverable_archive_exact_stem": 885
+  },
+  "file_sha256": {
+    "development.csv": "6373caa4c03cf9599959cd0fb00d70f0ac7920a5969eaf4c107d041800bb13f1",
+    "evaluation-pool.csv": "33e8d73ec0d9cdfa91fd20a45dc0ae8914d081541c49cff1d380b3e7316a537f",
+    "pilot.csv": "46cd99f6eada5daab75f8994e828b89e387c9ae39027dfe7569c6e518e0549ab"
+  },
+  "historical_screen": "normalized exact full and extracted stems from available RouteLLM, RouterBench, BBEH and ARC data; remote training overlap unknown",
+  "historical_text_keys": 95300,
+  "order": "SHA-256 of routing-gemma-smollm-independent-v1 plus source ID, sorted within task before selecting",
+  "parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "source": "TIGER-Lab/MMLU-Pro test",
+  "stage_counts": {
+    "development": {
+      "physics": 80,
+      "psychology": 80
+    },
+    "evaluation-pool": {
+      "physics": 781,
+      "psychology": 197
+    },
+    "pilot": {
+      "physics": 30,
+      "psychology": 30
+    }
+  },
+  "tasks": [
+    "physics",
+    "psychology"
+  ],
+  "screen_against_previous_split_counts": {
+    "development": 160,
+    "evaluation": 978,
+    "pilot": 60,
+    "previous-development": 160,
+    "previous-pilot": 60
+  },
+  "normalized_exact_matches": 0,
+  "duplicate_ids": 0,
+  "near_matches": 0
+}
