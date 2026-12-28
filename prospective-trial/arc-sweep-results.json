@@ -773,6 +773,1642 @@
       }
     }
   },
+  "ranking_comparison": {
+    "details_by_quota": {
+      "100": {
+        "comparison_policies": {
+          "gross": {
+            "accuracy": 0.505,
+            "accuracy_exact_fraction": "101/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 100
+            },
+            "correct": 101,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.505,
+                "alternate_calls": 100,
+                "correct": 101,
+                "rows": 200
+              }
+            }
+          },
+          "matched_random": {
+            "accuracy": 0.4975,
+            "accuracy_exact_fraction": "199/400",
+            "allocation_sd": 0.020391119113316643,
+            "allocation_variance": 0.0004157977386934673,
+            "allocation_variance_exact_fraction": "13239/31840000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 100
+            },
+            "expected_correct": 99.5,
+            "expected_correct_exact_fraction": "199/2",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.4975,
+                "accuracy_exact_fraction": "199/400",
+                "allocation_sd": 0.020391119113316643,
+                "allocation_variance": 0.0004157977386934673,
+                "allocation_variance_exact_fraction": "13239/31840000",
+                "alternate_calls": 100,
+                "expected_correct": 99.5,
+                "expected_correct_exact_fraction": "199/2",
+                "rows": 200
+              }
+            }
+          },
+          "quota_oracle": {
+            "accuracy": 0.745,
+            "accuracy_exact_fraction": "149/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 100
+            },
+            "correct": 149,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.745,
+                "alternate_calls": 100,
+                "correct": 149,
+                "rows": 200
+              }
+            }
+          },
+          "routellm": {
+            "accuracy": 0.48,
+            "accuracy_exact_fraction": "12/25",
+            "alternate_calls_by_task": {
+              "arc_challenge": 100
+            },
+            "correct": 96,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.48,
+                "alternate_calls": 100,
+                "correct": 96,
+                "rows": 200
+              }
+            }
+          },
+          "signed": {
+            "accuracy": 0.505,
+            "accuracy_exact_fraction": "101/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 100
+            },
+            "correct": 101,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.505,
+                "alternate_calls": 100,
+                "correct": 101,
+                "rows": 200
+              }
+            }
+          },
+          "task_only": {
+            "accuracy": 0.4975,
+            "accuracy_exact_fraction": "199/400",
+            "allocation_sd": 0.020391119113316643,
+            "allocation_variance": 0.0004157977386934673,
+            "allocation_variance_exact_fraction": "13239/31840000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 100
+            },
+            "expected_correct": 99.5,
+            "expected_correct_exact_fraction": "199/2",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.4975,
+                "accuracy_exact_fraction": "199/400",
+                "allocation_sd": 0.020391119113316643,
+                "allocation_variance": 0.0004157977386934673,
+                "allocation_variance_exact_fraction": "13239/31840000",
+                "alternate_calls": 100,
+                "expected_correct": 99.5,
+                "expected_correct_exact_fraction": "199/2",
+                "rows": 200
+              }
+            }
+          }
+        },
+        "crossed_accuracy_by_quota_source_then_ranking": {
+          "gross": {
+            "gross": {
+              "accuracy": 0.505,
+              "accuracy_exact_fraction": "101/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "correct": 101,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.505,
+                  "alternate_calls": 100,
+                  "correct": 101,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.505,
+              "accuracy_exact_fraction": "101/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "correct": 101,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.505,
+                  "alternate_calls": 100,
+                  "correct": 101,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gross": {
+              "accuracy": 0.505,
+              "accuracy_exact_fraction": "101/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "correct": 101,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.505,
+                  "alternate_calls": 100,
+                  "correct": 101,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.505,
+              "accuracy_exact_fraction": "101/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "correct": 101,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.505,
+                  "alternate_calls": 100,
+                  "correct": 101,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "frozen_policies_with_own_matched_random": {
+          "gross": {
+            "gain_over_matched_random_pp": 0.75,
+            "matched_random": {
+              "accuracy": 0.4975,
+              "accuracy_exact_fraction": "199/400",
+              "allocation_sd": 0.020391119113316643,
+              "allocation_variance": 0.0004157977386934673,
+              "allocation_variance_exact_fraction": "13239/31840000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "expected_correct": 99.5,
+              "expected_correct_exact_fraction": "199/2",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.4975,
+                  "accuracy_exact_fraction": "199/400",
+                  "allocation_sd": 0.020391119113316643,
+                  "allocation_variance": 0.0004157977386934673,
+                  "allocation_variance_exact_fraction": "13239/31840000",
+                  "alternate_calls": 100,
+                  "expected_correct": 99.5,
+                  "expected_correct_exact_fraction": "199/2",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": 0.75
+            },
+            "selection": {
+              "accuracy": 0.505,
+              "accuracy_exact_fraction": "101/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "correct": 101,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.505,
+                  "alternate_calls": 100,
+                  "correct": 101,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gain_over_matched_random_pp": 0.75,
+            "matched_random": {
+              "accuracy": 0.4975,
+              "accuracy_exact_fraction": "199/400",
+              "allocation_sd": 0.020391119113316643,
+              "allocation_variance": 0.0004157977386934673,
+              "allocation_variance_exact_fraction": "13239/31840000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "expected_correct": 99.5,
+              "expected_correct_exact_fraction": "199/2",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.4975,
+                  "accuracy_exact_fraction": "199/400",
+                  "allocation_sd": 0.020391119113316643,
+                  "allocation_variance": 0.0004157977386934673,
+                  "allocation_variance_exact_fraction": "13239/31840000",
+                  "alternate_calls": 100,
+                  "expected_correct": 99.5,
+                  "expected_correct_exact_fraction": "199/2",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": 0.75
+            },
+            "selection": {
+              "accuracy": 0.505,
+              "accuracy_exact_fraction": "101/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 100
+              },
+              "correct": 101,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.505,
+                  "alternate_calls": 100,
+                  "correct": 101,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "matched_alternate_calls_by_task": {
+          "arc_challenge": 100
+        },
+        "quota": 100
+      },
+      "150": {
+        "comparison_policies": {
+          "gross": {
+            "accuracy": 0.395,
+            "accuracy_exact_fraction": "79/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 150
+            },
+            "correct": 79,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.395,
+                "alternate_calls": 150,
+                "correct": 79,
+                "rows": 200
+              }
+            }
+          },
+          "matched_random": {
+            "accuracy": 0.39625,
+            "accuracy_exact_fraction": "317/800",
+            "allocation_sd": 0.01765922716372663,
+            "allocation_variance": 0.0003118483040201005,
+            "allocation_variance_exact_fraction": "39717/127360000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 150
+            },
+            "expected_correct": 79.25,
+            "expected_correct_exact_fraction": "317/4",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.39625,
+                "accuracy_exact_fraction": "317/800",
+                "allocation_sd": 0.01765922716372663,
+                "allocation_variance": 0.0003118483040201005,
+                "allocation_variance_exact_fraction": "39717/127360000",
+                "alternate_calls": 150,
+                "expected_correct": 79.25,
+                "expected_correct_exact_fraction": "317/4",
+                "rows": 200
+              }
+            }
+          },
+          "quota_oracle": {
+            "accuracy": 0.545,
+            "accuracy_exact_fraction": "109/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 150
+            },
+            "correct": 109,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.545,
+                "alternate_calls": 150,
+                "correct": 109,
+                "rows": 200
+              }
+            }
+          },
+          "routellm": {
+            "accuracy": 0.375,
+            "accuracy_exact_fraction": "3/8",
+            "alternate_calls_by_task": {
+              "arc_challenge": 150
+            },
+            "correct": 75,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.375,
+                "alternate_calls": 150,
+                "correct": 75,
+                "rows": 200
+              }
+            }
+          },
+          "signed": {
+            "accuracy": 0.39,
+            "accuracy_exact_fraction": "39/100",
+            "alternate_calls_by_task": {
+              "arc_challenge": 150
+            },
+            "correct": 78,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.39,
+                "alternate_calls": 150,
+                "correct": 78,
+                "rows": 200
+              }
+            }
+          },
+          "task_only": {
+            "accuracy": 0.39625,
+            "accuracy_exact_fraction": "317/800",
+            "allocation_sd": 0.01765922716372663,
+            "allocation_variance": 0.0003118483040201005,
+            "allocation_variance_exact_fraction": "39717/127360000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 150
+            },
+            "expected_correct": 79.25,
+            "expected_correct_exact_fraction": "317/4",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.39625,
+                "accuracy_exact_fraction": "317/800",
+                "allocation_sd": 0.01765922716372663,
+                "allocation_variance": 0.0003118483040201005,
+                "allocation_variance_exact_fraction": "39717/127360000",
+                "alternate_calls": 150,
+                "expected_correct": 79.25,
+                "expected_correct_exact_fraction": "317/4",
+                "rows": 200
+              }
+            }
+          }
+        },
+        "crossed_accuracy_by_quota_source_then_ranking": {
+          "gross": {
+            "gross": {
+              "accuracy": 0.395,
+              "accuracy_exact_fraction": "79/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "correct": 79,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.395,
+                  "alternate_calls": 150,
+                  "correct": 79,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.39,
+              "accuracy_exact_fraction": "39/100",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "correct": 78,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.39,
+                  "alternate_calls": 150,
+                  "correct": 78,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gross": {
+              "accuracy": 0.395,
+              "accuracy_exact_fraction": "79/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "correct": 79,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.395,
+                  "alternate_calls": 150,
+                  "correct": 79,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.39,
+              "accuracy_exact_fraction": "39/100",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "correct": 78,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.39,
+                  "alternate_calls": 150,
+                  "correct": 78,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "frozen_policies_with_own_matched_random": {
+          "gross": {
+            "gain_over_matched_random_pp": -0.125,
+            "matched_random": {
+              "accuracy": 0.39625,
+              "accuracy_exact_fraction": "317/800",
+              "allocation_sd": 0.01765922716372663,
+              "allocation_variance": 0.0003118483040201005,
+              "allocation_variance_exact_fraction": "39717/127360000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "expected_correct": 79.25,
+              "expected_correct_exact_fraction": "317/4",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.39625,
+                  "accuracy_exact_fraction": "317/800",
+                  "allocation_sd": 0.01765922716372663,
+                  "allocation_variance": 0.0003118483040201005,
+                  "allocation_variance_exact_fraction": "39717/127360000",
+                  "alternate_calls": 150,
+                  "expected_correct": 79.25,
+                  "expected_correct_exact_fraction": "317/4",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -0.125
+            },
+            "selection": {
+              "accuracy": 0.395,
+              "accuracy_exact_fraction": "79/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "correct": 79,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.395,
+                  "alternate_calls": 150,
+                  "correct": 79,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gain_over_matched_random_pp": -0.625,
+            "matched_random": {
+              "accuracy": 0.39625,
+              "accuracy_exact_fraction": "317/800",
+              "allocation_sd": 0.01765922716372663,
+              "allocation_variance": 0.0003118483040201005,
+              "allocation_variance_exact_fraction": "39717/127360000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "expected_correct": 79.25,
+              "expected_correct_exact_fraction": "317/4",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.39625,
+                  "accuracy_exact_fraction": "317/800",
+                  "allocation_sd": 0.01765922716372663,
+                  "allocation_variance": 0.0003118483040201005,
+                  "allocation_variance_exact_fraction": "39717/127360000",
+                  "alternate_calls": 150,
+                  "expected_correct": 79.25,
+                  "expected_correct_exact_fraction": "317/4",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -0.625
+            },
+            "selection": {
+              "accuracy": 0.39,
+              "accuracy_exact_fraction": "39/100",
+              "alternate_calls_by_task": {
+                "arc_challenge": 150
+              },
+              "correct": 78,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.39,
+                  "alternate_calls": 150,
+                  "correct": 78,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "matched_alternate_calls_by_task": {
+          "arc_challenge": 150
+        },
+        "quota": 150
+      },
+      "180": {
+        "comparison_policies": {
+          "gross": {
+            "accuracy": 0.335,
+            "accuracy_exact_fraction": "67/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 180
+            },
+            "correct": 67,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.335,
+                "alternate_calls": 180,
+                "correct": 67,
+                "rows": 200
+              }
+            }
+          },
+          "matched_random": {
+            "accuracy": 0.3355,
+            "accuracy_exact_fraction": "671/2000",
+            "allocation_sd": 0.012234671467989986,
+            "allocation_variance": 0.00014968718592964824,
+            "allocation_variance_exact_fraction": "119151/796000000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 180
+            },
+            "expected_correct": 67.1,
+            "expected_correct_exact_fraction": "671/10",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.3355,
+                "accuracy_exact_fraction": "671/2000",
+                "allocation_sd": 0.012234671467989986,
+                "allocation_variance": 0.00014968718592964824,
+                "allocation_variance_exact_fraction": "119151/796000000",
+                "alternate_calls": 180,
+                "expected_correct": 67.1,
+                "expected_correct_exact_fraction": "671/10",
+                "rows": 200
+              }
+            }
+          },
+          "quota_oracle": {
+            "accuracy": 0.395,
+            "accuracy_exact_fraction": "79/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 180
+            },
+            "correct": 79,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.395,
+                "alternate_calls": 180,
+                "correct": 79,
+                "rows": 200
+              }
+            }
+          },
+          "routellm": {
+            "accuracy": 0.32,
+            "accuracy_exact_fraction": "8/25",
+            "alternate_calls_by_task": {
+              "arc_challenge": 180
+            },
+            "correct": 64,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.32,
+                "alternate_calls": 180,
+                "correct": 64,
+                "rows": 200
+              }
+            }
+          },
+          "signed": {
+            "accuracy": 0.32,
+            "accuracy_exact_fraction": "8/25",
+            "alternate_calls_by_task": {
+              "arc_challenge": 180
+            },
+            "correct": 64,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.32,
+                "alternate_calls": 180,
+                "correct": 64,
+                "rows": 200
+              }
+            }
+          },
+          "task_only": {
+            "accuracy": 0.3355,
+            "accuracy_exact_fraction": "671/2000",
+            "allocation_sd": 0.012234671467989986,
+            "allocation_variance": 0.00014968718592964824,
+            "allocation_variance_exact_fraction": "119151/796000000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 180
+            },
+            "expected_correct": 67.1,
+            "expected_correct_exact_fraction": "671/10",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.3355,
+                "accuracy_exact_fraction": "671/2000",
+                "allocation_sd": 0.012234671467989986,
+                "allocation_variance": 0.00014968718592964824,
+                "allocation_variance_exact_fraction": "119151/796000000",
+                "alternate_calls": 180,
+                "expected_correct": 67.1,
+                "expected_correct_exact_fraction": "671/10",
+                "rows": 200
+              }
+            }
+          }
+        },
+        "crossed_accuracy_by_quota_source_then_ranking": {
+          "gross": {
+            "gross": {
+              "accuracy": 0.335,
+              "accuracy_exact_fraction": "67/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "correct": 67,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.335,
+                  "alternate_calls": 180,
+                  "correct": 67,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.32,
+              "accuracy_exact_fraction": "8/25",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "correct": 64,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.32,
+                  "alternate_calls": 180,
+                  "correct": 64,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gross": {
+              "accuracy": 0.335,
+              "accuracy_exact_fraction": "67/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "correct": 67,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.335,
+                  "alternate_calls": 180,
+                  "correct": 67,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.32,
+              "accuracy_exact_fraction": "8/25",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "correct": 64,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.32,
+                  "alternate_calls": 180,
+                  "correct": 64,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "frozen_policies_with_own_matched_random": {
+          "gross": {
+            "gain_over_matched_random_pp": -0.05,
+            "matched_random": {
+              "accuracy": 0.3355,
+              "accuracy_exact_fraction": "671/2000",
+              "allocation_sd": 0.012234671467989986,
+              "allocation_variance": 0.00014968718592964824,
+              "allocation_variance_exact_fraction": "119151/796000000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "expected_correct": 67.1,
+              "expected_correct_exact_fraction": "671/10",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.3355,
+                  "accuracy_exact_fraction": "671/2000",
+                  "allocation_sd": 0.012234671467989986,
+                  "allocation_variance": 0.00014968718592964824,
+                  "allocation_variance_exact_fraction": "119151/796000000",
+                  "alternate_calls": 180,
+                  "expected_correct": 67.1,
+                  "expected_correct_exact_fraction": "671/10",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -0.05
+            },
+            "selection": {
+              "accuracy": 0.335,
+              "accuracy_exact_fraction": "67/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "correct": 67,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.335,
+                  "alternate_calls": 180,
+                  "correct": 67,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gain_over_matched_random_pp": -1.55,
+            "matched_random": {
+              "accuracy": 0.3355,
+              "accuracy_exact_fraction": "671/2000",
+              "allocation_sd": 0.012234671467989986,
+              "allocation_variance": 0.00014968718592964824,
+              "allocation_variance_exact_fraction": "119151/796000000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "expected_correct": 67.1,
+              "expected_correct_exact_fraction": "671/10",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.3355,
+                  "accuracy_exact_fraction": "671/2000",
+                  "allocation_sd": 0.012234671467989986,
+                  "allocation_variance": 0.00014968718592964824,
+                  "allocation_variance_exact_fraction": "119151/796000000",
+                  "alternate_calls": 180,
+                  "expected_correct": 67.1,
+                  "expected_correct_exact_fraction": "671/10",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -1.55
+            },
+            "selection": {
+              "accuracy": 0.32,
+              "accuracy_exact_fraction": "8/25",
+              "alternate_calls_by_task": {
+                "arc_challenge": 180
+              },
+              "correct": 64,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.32,
+                  "alternate_calls": 180,
+                  "correct": 64,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "matched_alternate_calls_by_task": {
+          "arc_challenge": 180
+        },
+        "quota": 180
+      },
+      "20": {
+        "comparison_policies": {
+          "gross": {
+            "accuracy": 0.65,
+            "accuracy_exact_fraction": "13/20",
+            "alternate_calls_by_task": {
+              "arc_challenge": 20
+            },
+            "correct": 130,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.65,
+                "alternate_calls": 20,
+                "correct": 130,
+                "rows": 200
+              }
+            }
+          },
+          "matched_random": {
+            "accuracy": 0.6595,
+            "accuracy_exact_fraction": "1319/2000",
+            "allocation_sd": 0.012234671467989986,
+            "allocation_variance": 0.00014968718592964824,
+            "allocation_variance_exact_fraction": "119151/796000000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 20
+            },
+            "expected_correct": 131.9,
+            "expected_correct_exact_fraction": "1319/10",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.6595,
+                "accuracy_exact_fraction": "1319/2000",
+                "allocation_sd": 0.012234671467989986,
+                "allocation_variance": 0.00014968718592964824,
+                "allocation_variance_exact_fraction": "119151/796000000",
+                "alternate_calls": 20,
+                "expected_correct": 131.9,
+                "expected_correct_exact_fraction": "1319/10",
+                "rows": 200
+              }
+            }
+          },
+          "quota_oracle": {
+            "accuracy": 0.745,
+            "accuracy_exact_fraction": "149/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 20
+            },
+            "correct": 149,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.745,
+                "alternate_calls": 20,
+                "correct": 149,
+                "rows": 200
+              }
+            }
+          },
+          "routellm": {
+            "accuracy": 0.645,
+            "accuracy_exact_fraction": "129/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 20
+            },
+            "correct": 129,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.645,
+                "alternate_calls": 20,
+                "correct": 129,
+                "rows": 200
+              }
+            }
+          },
+          "signed": {
+            "accuracy": 0.645,
+            "accuracy_exact_fraction": "129/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 20
+            },
+            "correct": 129,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.645,
+                "alternate_calls": 20,
+                "correct": 129,
+                "rows": 200
+              }
+            }
+          },
+          "task_only": {
+            "accuracy": 0.6595,
+            "accuracy_exact_fraction": "1319/2000",
+            "allocation_sd": 0.012234671467989986,
+            "allocation_variance": 0.00014968718592964824,
+            "allocation_variance_exact_fraction": "119151/796000000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 20
+            },
+            "expected_correct": 131.9,
+            "expected_correct_exact_fraction": "1319/10",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.6595,
+                "accuracy_exact_fraction": "1319/2000",
+                "allocation_sd": 0.012234671467989986,
+                "allocation_variance": 0.00014968718592964824,
+                "allocation_variance_exact_fraction": "119151/796000000",
+                "alternate_calls": 20,
+                "expected_correct": 131.9,
+                "expected_correct_exact_fraction": "1319/10",
+                "rows": 200
+              }
+            }
+          }
+        },
+        "crossed_accuracy_by_quota_source_then_ranking": {
+          "gross": {
+            "gross": {
+              "accuracy": 0.65,
+              "accuracy_exact_fraction": "13/20",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "correct": 130,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.65,
+                  "alternate_calls": 20,
+                  "correct": 130,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.645,
+              "accuracy_exact_fraction": "129/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "correct": 129,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.645,
+                  "alternate_calls": 20,
+                  "correct": 129,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gross": {
+              "accuracy": 0.65,
+              "accuracy_exact_fraction": "13/20",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "correct": 130,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.65,
+                  "alternate_calls": 20,
+                  "correct": 130,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.645,
+              "accuracy_exact_fraction": "129/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "correct": 129,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.645,
+                  "alternate_calls": 20,
+                  "correct": 129,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "frozen_policies_with_own_matched_random": {
+          "gross": {
+            "gain_over_matched_random_pp": -0.95,
+            "matched_random": {
+              "accuracy": 0.6595,
+              "accuracy_exact_fraction": "1319/2000",
+              "allocation_sd": 0.012234671467989986,
+              "allocation_variance": 0.00014968718592964824,
+              "allocation_variance_exact_fraction": "119151/796000000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "expected_correct": 131.9,
+              "expected_correct_exact_fraction": "1319/10",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.6595,
+                  "accuracy_exact_fraction": "1319/2000",
+                  "allocation_sd": 0.012234671467989986,
+                  "allocation_variance": 0.00014968718592964824,
+                  "allocation_variance_exact_fraction": "119151/796000000",
+                  "alternate_calls": 20,
+                  "expected_correct": 131.9,
+                  "expected_correct_exact_fraction": "1319/10",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -0.95
+            },
+            "selection": {
+              "accuracy": 0.65,
+              "accuracy_exact_fraction": "13/20",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "correct": 130,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.65,
+                  "alternate_calls": 20,
+                  "correct": 130,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gain_over_matched_random_pp": -1.45,
+            "matched_random": {
+              "accuracy": 0.6595,
+              "accuracy_exact_fraction": "1319/2000",
+              "allocation_sd": 0.012234671467989986,
+              "allocation_variance": 0.00014968718592964824,
+              "allocation_variance_exact_fraction": "119151/796000000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "expected_correct": 131.9,
+              "expected_correct_exact_fraction": "1319/10",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.6595,
+                  "accuracy_exact_fraction": "1319/2000",
+                  "allocation_sd": 0.012234671467989986,
+                  "allocation_variance": 0.00014968718592964824,
+                  "allocation_variance_exact_fraction": "119151/796000000",
+                  "alternate_calls": 20,
+                  "expected_correct": 131.9,
+                  "expected_correct_exact_fraction": "1319/10",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -1.45
+            },
+            "selection": {
+              "accuracy": 0.645,
+              "accuracy_exact_fraction": "129/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 20
+              },
+              "correct": 129,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.645,
+                  "alternate_calls": 20,
+                  "correct": 129,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "matched_alternate_calls_by_task": {
+          "arc_challenge": 20
+        },
+        "quota": 20
+      },
+      "50": {
+        "comparison_policies": {
+          "gross": {
+            "accuracy": 0.565,
+            "accuracy_exact_fraction": "113/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 50
+            },
+            "correct": 113,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.565,
+                "alternate_calls": 50,
+                "correct": 113,
+                "rows": 200
+              }
+            }
+          },
+          "matched_random": {
+            "accuracy": 0.59875,
+            "accuracy_exact_fraction": "479/800",
+            "allocation_sd": 0.01765922716372663,
+            "allocation_variance": 0.0003118483040201005,
+            "allocation_variance_exact_fraction": "39717/127360000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 50
+            },
+            "expected_correct": 119.75,
+            "expected_correct_exact_fraction": "479/4",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.59875,
+                "accuracy_exact_fraction": "479/800",
+                "allocation_sd": 0.01765922716372663,
+                "allocation_variance": 0.0003118483040201005,
+                "allocation_variance_exact_fraction": "39717/127360000",
+                "alternate_calls": 50,
+                "expected_correct": 119.75,
+                "expected_correct_exact_fraction": "479/4",
+                "rows": 200
+              }
+            }
+          },
+          "quota_oracle": {
+            "accuracy": 0.745,
+            "accuracy_exact_fraction": "149/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 50
+            },
+            "correct": 149,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.745,
+                "alternate_calls": 50,
+                "correct": 149,
+                "rows": 200
+              }
+            }
+          },
+          "routellm": {
+            "accuracy": 0.58,
+            "accuracy_exact_fraction": "29/50",
+            "alternate_calls_by_task": {
+              "arc_challenge": 50
+            },
+            "correct": 116,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.58,
+                "alternate_calls": 50,
+                "correct": 116,
+                "rows": 200
+              }
+            }
+          },
+          "signed": {
+            "accuracy": 0.595,
+            "accuracy_exact_fraction": "119/200",
+            "alternate_calls_by_task": {
+              "arc_challenge": 50
+            },
+            "correct": 119,
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.595,
+                "alternate_calls": 50,
+                "correct": 119,
+                "rows": 200
+              }
+            }
+          },
+          "task_only": {
+            "accuracy": 0.59875,
+            "accuracy_exact_fraction": "479/800",
+            "allocation_sd": 0.01765922716372663,
+            "allocation_variance": 0.0003118483040201005,
+            "allocation_variance_exact_fraction": "39717/127360000",
+            "alternate_calls_by_task": {
+              "arc_challenge": 50
+            },
+            "expected_correct": 119.75,
+            "expected_correct_exact_fraction": "479/4",
+            "per_task": {
+              "arc_challenge": {
+                "accuracy": 0.59875,
+                "accuracy_exact_fraction": "479/800",
+                "allocation_sd": 0.01765922716372663,
+                "allocation_variance": 0.0003118483040201005,
+                "allocation_variance_exact_fraction": "39717/127360000",
+                "alternate_calls": 50,
+                "expected_correct": 119.75,
+                "expected_correct_exact_fraction": "479/4",
+                "rows": 200
+              }
+            }
+          }
+        },
+        "crossed_accuracy_by_quota_source_then_ranking": {
+          "gross": {
+            "gross": {
+              "accuracy": 0.565,
+              "accuracy_exact_fraction": "113/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "correct": 113,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.565,
+                  "alternate_calls": 50,
+                  "correct": 113,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.595,
+              "accuracy_exact_fraction": "119/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "correct": 119,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.595,
+                  "alternate_calls": 50,
+                  "correct": 119,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gross": {
+              "accuracy": 0.565,
+              "accuracy_exact_fraction": "113/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "correct": 113,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.565,
+                  "alternate_calls": 50,
+                  "correct": 113,
+                  "rows": 200
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.595,
+              "accuracy_exact_fraction": "119/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "correct": 119,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.595,
+                  "alternate_calls": 50,
+                  "correct": 119,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "frozen_policies_with_own_matched_random": {
+          "gross": {
+            "gain_over_matched_random_pp": -3.375,
+            "matched_random": {
+              "accuracy": 0.59875,
+              "accuracy_exact_fraction": "479/800",
+              "allocation_sd": 0.01765922716372663,
+              "allocation_variance": 0.0003118483040201005,
+              "allocation_variance_exact_fraction": "39717/127360000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "expected_correct": 119.75,
+              "expected_correct_exact_fraction": "479/4",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.59875,
+                  "accuracy_exact_fraction": "479/800",
+                  "allocation_sd": 0.01765922716372663,
+                  "allocation_variance": 0.0003118483040201005,
+                  "allocation_variance_exact_fraction": "39717/127360000",
+                  "alternate_calls": 50,
+                  "expected_correct": 119.75,
+                  "expected_correct_exact_fraction": "479/4",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -3.375
+            },
+            "selection": {
+              "accuracy": 0.565,
+              "accuracy_exact_fraction": "113/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "correct": 113,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.565,
+                  "alternate_calls": 50,
+                  "correct": 113,
+                  "rows": 200
+                }
+              }
+            }
+          },
+          "signed": {
+            "gain_over_matched_random_pp": -0.375,
+            "matched_random": {
+              "accuracy": 0.59875,
+              "accuracy_exact_fraction": "479/800",
+              "allocation_sd": 0.01765922716372663,
+              "allocation_variance": 0.0003118483040201005,
+              "allocation_variance_exact_fraction": "39717/127360000",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "expected_correct": 119.75,
+              "expected_correct_exact_fraction": "479/4",
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.59875,
+                  "accuracy_exact_fraction": "479/800",
+                  "allocation_sd": 0.01765922716372663,
+                  "allocation_variance": 0.0003118483040201005,
+                  "allocation_variance_exact_fraction": "39717/127360000",
+                  "alternate_calls": 50,
+                  "expected_correct": 119.75,
+                  "expected_correct_exact_fraction": "479/4",
+                  "rows": 200
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "arc_challenge": -0.375
+            },
+            "selection": {
+              "accuracy": 0.595,
+              "accuracy_exact_fraction": "119/200",
+              "alternate_calls_by_task": {
+                "arc_challenge": 50
+              },
+              "correct": 119,
+              "per_task": {
+                "arc_challenge": {
+                  "accuracy": 0.595,
+                  "alternate_calls": 50,
+                  "correct": 119,
+                  "rows": 200
+                }
+              }
+            }
+          }
+        },
+        "matched_alternate_calls_by_task": {
+          "arc_challenge": 50
+        },
+        "quota": 50
+      }
+    },
+    "points": [
+      {
+        "accuracy": 0.6595,
+        "policy": "task_only",
+        "quota": 20,
+        "quota_share": 0.1
+      },
+      {
+        "accuracy": 0.6595,
+        "policy": "matched_random",
+        "quota": 20,
+        "quota_share": 0.1
+      },
+      {
+        "accuracy": 0.645,
+        "policy": "signed",
+        "quota": 20,
+        "quota_share": 0.1
+      },
+      {
+        "accuracy": 0.65,
+        "policy": "gross",
+        "quota": 20,
+        "quota_share": 0.1
+      },
+      {
+        "accuracy": 0.645,
+        "policy": "routellm",
+        "quota": 20,
+        "quota_share": 0.1
+      },
+      {
+        "accuracy": 0.745,
+        "policy": "quota_oracle",
+        "quota": 20,
+        "quota_share": 0.1
+      },
+      {
+        "accuracy": 0.59875,
+        "policy": "task_only",
+        "quota": 50,
+        "quota_share": 0.25
+      },
+      {
+        "accuracy": 0.59875,
+        "policy": "matched_random",
+        "quota": 50,
+        "quota_share": 0.25
+      },
+      {
+        "accuracy": 0.595,
+        "policy": "signed",
+        "quota": 50,
+        "quota_share": 0.25
+      },
+      {
+        "accuracy": 0.565,
+        "policy": "gross",
+        "quota": 50,
+        "quota_share": 0.25
+      },
+      {
+        "accuracy": 0.58,
+        "policy": "routellm",
+        "quota": 50,
+        "quota_share": 0.25
+      },
+      {
+        "accuracy": 0.745,
+        "policy": "quota_oracle",
+        "quota": 50,
+        "quota_share": 0.25
+      },
+      {
+        "accuracy": 0.4975,
+        "policy": "task_only",
+        "quota": 100,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.4975,
+        "policy": "matched_random",
+        "quota": 100,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.505,
+        "policy": "signed",
+        "quota": 100,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.505,
+        "policy": "gross",
+        "quota": 100,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.48,
+        "policy": "routellm",
+        "quota": 100,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.745,
+        "policy": "quota_oracle",
+        "quota": 100,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.39625,
+        "policy": "task_only",
+        "quota": 150,
+        "quota_share": 0.75
+      },
+      {
+        "accuracy": 0.39625,
+        "policy": "matched_random",
+        "quota": 150,
+        "quota_share": 0.75
+      },
+      {
+        "accuracy": 0.39,
+        "policy": "signed",
+        "quota": 150,
+        "quota_share": 0.75
+      },
+      {
+        "accuracy": 0.395,
+        "policy": "gross",
+        "quota": 150,
+        "quota_share": 0.75
+      },
+      {
+        "accuracy": 0.375,
+        "policy": "routellm",
+        "quota": 150,
+        "quota_share": 0.75
+      },
+      {
+        "accuracy": 0.545,
+        "policy": "quota_oracle",
+        "quota": 150,
+        "quota_share": 0.75
+      },
+      {
+        "accuracy": 0.3355,
+        "policy": "task_only",
+        "quota": 180,
+        "quota_share": 0.9
+      },
+      {
+        "accuracy": 0.3355,
+        "policy": "matched_random",
+        "quota": 180,
+        "quota_share": 0.9
+      },
+      {
+        "accuracy": 0.32,
+        "policy": "signed",
+        "quota": 180,
+        "quota_share": 0.9
+      },
+      {
+        "accuracy": 0.335,
+        "policy": "gross",
+        "quota": 180,
+        "quota_share": 0.9
+      },
+      {
+        "accuracy": 0.32,
+        "policy": "routellm",
+        "quota": 180,
+        "quota_share": 0.9
+      },
+      {
+        "accuracy": 0.395,
+        "policy": "quota_oracle",
+        "quota": 180,
+        "quota_share": 0.9
+      }
+    ],
+    "routellm_method": {
+      "description": "Two-endpoint Bradley\u2013Terry win probability fitted by weighted maximum likelihood on discordant development grade pairs within each task. Cosine similarities from local development-fitted character TF-IDF replace API embeddings. The published implementation's exponential weights use the largest similarity for the query. Equal grades supply no directional preference. A task with no discordant pairs receives a constant score.",
+      "implementation": "https://github.com/lm-sys/RouteLLM/blob/main/routellm/routers/routers.py",
+      "name": "RouteLLM similarity-weighted ranking adaptation",
+      "paper": "https://arxiv.org/html/2406.18665v4#S4.SS2.SSS0.Px1"
+    },
+    "scope": "Retrospective comparisons on saved paired outcomes. Headline signed, gross, RouteLLM adaptation, random and hindsight oracle share the frozen signed router's task counts. Task-only uses the same total call count with its own development-derived task counts and uniform within-task assignment. Crossed cells preserve both original allocations and both fixed within-task orderings. Allocation variance measures rerandomizing this fixed batch independently within each task.",
+    "task_only_development_alternate_minus_reference_correctness_exact_fraction": {
+      "arc_challenge": "-13/32"
+    }
+  },
   "scope": "Fixed-cohort paired replay using measured local endpoint receipts. Only the 50% quota is primary. Other quota comparisons are exploratory. Exact McNemar tests and pointwise paired bootstrap intervals hold the registered selections fixed and do not quantify generalization to a new quota assignment or evaluation batch. The oracle uses evaluation outcomes. Random routing values are exact over uniform fixed-quota assignments.",
   "unrestricted_accuracy_oracle": {
     "alternate_calls": 12,

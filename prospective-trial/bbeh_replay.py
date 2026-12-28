@@ -13,6 +13,7 @@ from scipy.stats import spearmanr
 
 import local_endpoint as endpoint
 import local_trial as trial
+import routing_comparison as ranking
 
 
 ROLES = ("reference", "alternate")
@@ -359,6 +360,11 @@ def replay(folder):
     grades = read_json(folder / "evaluation-paired-grades.json")
     validate_grades(grades, keys)
     calls = outcomes(folder, rows, "evaluation")
+    development_gains = ranking.development_task_gains(development, dev_grades)
+    ranking_result = ranking.quota_comparison(
+        rows, grades, weights, assignments, development_gains,
+        ranking.routellm_scores(development, dev_grades, rows),
+    )
     selections = {
         "always_reference": dict.fromkeys(keys, "reference"),
         **assignments,
@@ -385,6 +391,7 @@ def replay(folder):
             "Results do not establish performance across new batches."
         ),
         "bootstrap": {"draws": BOOTSTRAP_DRAWS, "seed": SEED},
+        "ranking_comparison": ranking.comparison_report([ranking_result], development_gains),
         "policies": results,
         "comparisons": comparisons,
         "uniform_exact_global_quota": {

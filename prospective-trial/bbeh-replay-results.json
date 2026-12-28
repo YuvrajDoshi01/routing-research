@@ -278,6 +278,468 @@
       "weighted_accuracy_pct": 9.375
     }
   },
+  "ranking_comparison": {
+    "details_by_quota": {
+      "80": {
+        "comparison_policies": {
+          "gross": {
+            "accuracy": 0.0875,
+            "accuracy_exact_fraction": "7/80",
+            "alternate_calls_by_task": {
+              "boolean_expressions": 10,
+              "multistep_arithmetic": 70
+            },
+            "correct": 14,
+            "per_task": {
+              "boolean_expressions": {
+                "accuracy": 0.175,
+                "alternate_calls": 10,
+                "correct": 14,
+                "rows": 80
+              },
+              "multistep_arithmetic": {
+                "accuracy": 0.0,
+                "alternate_calls": 70,
+                "correct": 0,
+                "rows": 80
+              }
+            }
+          },
+          "matched_random": {
+            "accuracy": 0.09296875,
+            "accuracy_exact_fraction": "119/1280",
+            "allocation_sd": 0.0020669932117692116,
+            "allocation_variance": 4.2724609375e-06,
+            "allocation_variance_exact_fraction": "7/1638400",
+            "alternate_calls_by_task": {
+              "boolean_expressions": 10,
+              "multistep_arithmetic": 70
+            },
+            "expected_correct": 14.875,
+            "expected_correct_exact_fraction": "119/8",
+            "per_task": {
+              "boolean_expressions": {
+                "accuracy": 0.1859375,
+                "accuracy_exact_fraction": "119/640",
+                "allocation_sd": 0.004133986423538423,
+                "allocation_variance": 1.708984375e-05,
+                "allocation_variance_exact_fraction": "7/409600",
+                "alternate_calls": 10,
+                "expected_correct": 14.875,
+                "expected_correct_exact_fraction": "119/8",
+                "rows": 80
+              },
+              "multistep_arithmetic": {
+                "accuracy": 0.0,
+                "accuracy_exact_fraction": "0",
+                "allocation_sd": 0.0,
+                "allocation_variance": 0.0,
+                "allocation_variance_exact_fraction": "0",
+                "alternate_calls": 70,
+                "expected_correct": 0.0,
+                "expected_correct_exact_fraction": "0",
+                "rows": 80
+              }
+            }
+          },
+          "quota_oracle": {
+            "accuracy": 0.09375,
+            "accuracy_exact_fraction": "3/32",
+            "alternate_calls_by_task": {
+              "boolean_expressions": 10,
+              "multistep_arithmetic": 70
+            },
+            "correct": 15,
+            "per_task": {
+              "boolean_expressions": {
+                "accuracy": 0.1875,
+                "alternate_calls": 10,
+                "correct": 15,
+                "rows": 80
+              },
+              "multistep_arithmetic": {
+                "accuracy": 0.0,
+                "alternate_calls": 70,
+                "correct": 0,
+                "rows": 80
+              }
+            }
+          },
+          "routellm": {
+            "accuracy": 0.09375,
+            "accuracy_exact_fraction": "3/32",
+            "alternate_calls_by_task": {
+              "boolean_expressions": 10,
+              "multistep_arithmetic": 70
+            },
+            "correct": 15,
+            "per_task": {
+              "boolean_expressions": {
+                "accuracy": 0.1875,
+                "alternate_calls": 10,
+                "correct": 15,
+                "rows": 80
+              },
+              "multistep_arithmetic": {
+                "accuracy": 0.0,
+                "alternate_calls": 70,
+                "correct": 0,
+                "rows": 80
+              }
+            }
+          },
+          "signed": {
+            "accuracy": 0.0875,
+            "accuracy_exact_fraction": "7/80",
+            "alternate_calls_by_task": {
+              "boolean_expressions": 10,
+              "multistep_arithmetic": 70
+            },
+            "correct": 14,
+            "per_task": {
+              "boolean_expressions": {
+                "accuracy": 0.175,
+                "alternate_calls": 10,
+                "correct": 14,
+                "rows": 80
+              },
+              "multistep_arithmetic": {
+                "accuracy": 0.0,
+                "alternate_calls": 70,
+                "correct": 0,
+                "rows": 80
+              }
+            }
+          },
+          "task_only": {
+            "accuracy": 0.09375,
+            "accuracy_exact_fraction": "3/32",
+            "allocation_sd": 0.0,
+            "allocation_variance": 0.0,
+            "allocation_variance_exact_fraction": "0",
+            "alternate_calls_by_task": {
+              "boolean_expressions": 0,
+              "multistep_arithmetic": 80
+            },
+            "expected_correct": 15.0,
+            "expected_correct_exact_fraction": "15",
+            "per_task": {
+              "boolean_expressions": {
+                "accuracy": 0.1875,
+                "accuracy_exact_fraction": "3/16",
+                "allocation_sd": 0.0,
+                "allocation_variance": 0.0,
+                "allocation_variance_exact_fraction": "0",
+                "alternate_calls": 0,
+                "expected_correct": 15.0,
+                "expected_correct_exact_fraction": "15",
+                "rows": 80
+              },
+              "multistep_arithmetic": {
+                "accuracy": 0.0,
+                "accuracy_exact_fraction": "0",
+                "allocation_sd": 0.0,
+                "allocation_variance": 0.0,
+                "allocation_variance_exact_fraction": "0",
+                "alternate_calls": 80,
+                "expected_correct": 0.0,
+                "expected_correct_exact_fraction": "0",
+                "rows": 80
+              }
+            }
+          }
+        },
+        "crossed_accuracy_by_quota_source_then_ranking": {
+          "gross": {
+            "gross": {
+              "accuracy": 0.0875,
+              "accuracy_exact_fraction": "7/80",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "correct": 14,
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.175,
+                  "alternate_calls": 10,
+                  "correct": 14,
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "alternate_calls": 70,
+                  "correct": 0,
+                  "rows": 80
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.0875,
+              "accuracy_exact_fraction": "7/80",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "correct": 14,
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.175,
+                  "alternate_calls": 10,
+                  "correct": 14,
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "alternate_calls": 70,
+                  "correct": 0,
+                  "rows": 80
+                }
+              }
+            }
+          },
+          "signed": {
+            "gross": {
+              "accuracy": 0.0875,
+              "accuracy_exact_fraction": "7/80",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "correct": 14,
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.175,
+                  "alternate_calls": 10,
+                  "correct": 14,
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "alternate_calls": 70,
+                  "correct": 0,
+                  "rows": 80
+                }
+              }
+            },
+            "signed": {
+              "accuracy": 0.0875,
+              "accuracy_exact_fraction": "7/80",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "correct": 14,
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.175,
+                  "alternate_calls": 10,
+                  "correct": 14,
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "alternate_calls": 70,
+                  "correct": 0,
+                  "rows": 80
+                }
+              }
+            }
+          }
+        },
+        "frozen_policies_with_own_matched_random": {
+          "gross": {
+            "gain_over_matched_random_pp": -0.546875,
+            "matched_random": {
+              "accuracy": 0.09296875,
+              "accuracy_exact_fraction": "119/1280",
+              "allocation_sd": 0.0020669932117692116,
+              "allocation_variance": 4.2724609375e-06,
+              "allocation_variance_exact_fraction": "7/1638400",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "expected_correct": 14.875,
+              "expected_correct_exact_fraction": "119/8",
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.1859375,
+                  "accuracy_exact_fraction": "119/640",
+                  "allocation_sd": 0.004133986423538423,
+                  "allocation_variance": 1.708984375e-05,
+                  "allocation_variance_exact_fraction": "7/409600",
+                  "alternate_calls": 10,
+                  "expected_correct": 14.875,
+                  "expected_correct_exact_fraction": "119/8",
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "accuracy_exact_fraction": "0",
+                  "allocation_sd": 0.0,
+                  "allocation_variance": 0.0,
+                  "allocation_variance_exact_fraction": "0",
+                  "alternate_calls": 70,
+                  "expected_correct": 0.0,
+                  "expected_correct_exact_fraction": "0",
+                  "rows": 80
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "boolean_expressions": -1.09375,
+              "multistep_arithmetic": 0.0
+            },
+            "selection": {
+              "accuracy": 0.0875,
+              "accuracy_exact_fraction": "7/80",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "correct": 14,
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.175,
+                  "alternate_calls": 10,
+                  "correct": 14,
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "alternate_calls": 70,
+                  "correct": 0,
+                  "rows": 80
+                }
+              }
+            }
+          },
+          "signed": {
+            "gain_over_matched_random_pp": -0.546875,
+            "matched_random": {
+              "accuracy": 0.09296875,
+              "accuracy_exact_fraction": "119/1280",
+              "allocation_sd": 0.0020669932117692116,
+              "allocation_variance": 4.2724609375e-06,
+              "allocation_variance_exact_fraction": "7/1638400",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "expected_correct": 14.875,
+              "expected_correct_exact_fraction": "119/8",
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.1859375,
+                  "accuracy_exact_fraction": "119/640",
+                  "allocation_sd": 0.004133986423538423,
+                  "allocation_variance": 1.708984375e-05,
+                  "allocation_variance_exact_fraction": "7/409600",
+                  "alternate_calls": 10,
+                  "expected_correct": 14.875,
+                  "expected_correct_exact_fraction": "119/8",
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "accuracy_exact_fraction": "0",
+                  "allocation_sd": 0.0,
+                  "allocation_variance": 0.0,
+                  "allocation_variance_exact_fraction": "0",
+                  "alternate_calls": 70,
+                  "expected_correct": 0.0,
+                  "expected_correct_exact_fraction": "0",
+                  "rows": 80
+                }
+              }
+            },
+            "per_task_gain_over_matched_random_pp": {
+              "boolean_expressions": -1.09375,
+              "multistep_arithmetic": 0.0
+            },
+            "selection": {
+              "accuracy": 0.0875,
+              "accuracy_exact_fraction": "7/80",
+              "alternate_calls_by_task": {
+                "boolean_expressions": 10,
+                "multistep_arithmetic": 70
+              },
+              "correct": 14,
+              "per_task": {
+                "boolean_expressions": {
+                  "accuracy": 0.175,
+                  "alternate_calls": 10,
+                  "correct": 14,
+                  "rows": 80
+                },
+                "multistep_arithmetic": {
+                  "accuracy": 0.0,
+                  "alternate_calls": 70,
+                  "correct": 0,
+                  "rows": 80
+                }
+              }
+            }
+          }
+        },
+        "matched_alternate_calls_by_task": {
+          "boolean_expressions": 10,
+          "multistep_arithmetic": 70
+        },
+        "quota": 80
+      }
+    },
+    "points": [
+      {
+        "accuracy": 0.09375,
+        "policy": "task_only",
+        "quota": 80,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.09296875,
+        "policy": "matched_random",
+        "quota": 80,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.0875,
+        "policy": "signed",
+        "quota": 80,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.0875,
+        "policy": "gross",
+        "quota": 80,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.09375,
+        "policy": "routellm",
+        "quota": 80,
+        "quota_share": 0.5
+      },
+      {
+        "accuracy": 0.09375,
+        "policy": "quota_oracle",
+        "quota": 80,
+        "quota_share": 0.5
+      }
+    ],
+    "routellm_method": {
+      "description": "Two-endpoint Bradley\u2013Terry win probability fitted by weighted maximum likelihood on discordant development grade pairs within each task. Cosine similarities from local development-fitted character TF-IDF replace API embeddings. The published implementation's exponential weights use the largest similarity for the query. Equal grades supply no directional preference. A task with no discordant pairs receives a constant score.",
+      "implementation": "https://github.com/lm-sys/RouteLLM/blob/main/routellm/routers/routers.py",
+      "name": "RouteLLM similarity-weighted ranking adaptation",
+      "paper": "https://arxiv.org/html/2406.18665v4#S4.SS2.SSS0.Px1"
+    },
+    "scope": "Retrospective comparisons on saved paired outcomes. Headline signed, gross, RouteLLM adaptation, random and hindsight oracle share the frozen signed router's task counts. Task-only uses the same total call count with its own development-derived task counts and uniform within-task assignment. Crossed cells preserve both original allocations and both fixed within-task orderings. Allocation variance measures rerandomizing this fixed batch independently within each task.",
+    "task_only_development_alternate_minus_reference_correctness_exact_fraction": {
+      "boolean_expressions": "-1/20",
+      "multistep_arithmetic": "-1/80"
+    }
+  },
   "registered_lock_sha256": "617453781bf9ffae45ea2619af99b368523693400a28dba50e76dc5aaa8b3d7e",
   "scope": "Retrospective fixed-cohort analysis of saved paired outcomes. The oracles use evaluation outcomes. McNemar and the task-stratified paired bootstrap are conditional diagnostics. The bootstrap resamples prompt pairs within tasks with the recorded selections held fixed. Random latency ranges describe quota assignments for these measured endpoint latencies. Results do not establish performance across new batches.",
   "task_count_matched_random": {

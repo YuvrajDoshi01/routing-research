@@ -30,9 +30,15 @@ The live local trial evaluated 160 BBEH prompts with Qwen2.5-Instruct 1.5B as th
 
 Routing reduced median endpoint latency by **12.25%** and used **1.24% more tokens**. The routers lost one reference success, and neither improved on the other. The frozen trial returned `retain_incumbent`. See the task breakdown, scope, and separate offline comparisons in [results.md](results.md).
 
-A retrospective replay of the same Qwen receipts gives **9.0625% expected accuracy** for uniform random routing at 80 alternate calls and a **9.375% hindsight oracle ceiling**. The paired accuracy difference has a bootstrap 95% interval of **[−1.875, 0] pp** and exact McNemar **p = 1.00**. A development-trained token penalty saved 250 tokens versus the frozen routers while retaining 93.33% of reference accuracy. Total usage remained 1.06% above always-reference. [Replay results and methods](results.md#retrospective-replay-of-the-qwen-receipts)
+The earlier replay of the same Qwen receipts gives **9.0625% expected accuracy** for uniform random routing at a global quota of 80 alternate calls, with task quotas free to vary. Its hindsight oracle ceiling is **9.375%**. The paired accuracy difference has a bootstrap 95% interval of **[−1.875, 0] pp** and exact McNemar **p = 1.00**. A development-trained token penalty saved 250 tokens versus the frozen routers while retaining 93.33% of reference accuracy. Total usage remained 1.06% above always-reference. [Replay results and methods](results.md#retrospective-replay-of-the-qwen-receipts)
 
 A separate **80-call local reserve pilot** tested whether a brief rationale helps on the same two checkpoints. At a 512-token completion limit, each model scored 2/20 with answer-only prompts. Reasoning scored 1/20 on the 1.5B model and 0/20 on the 0.5B. [Reserve pilot results](results.md#local-reserve-pilot-on-answer-format)
+
+### Cross-policy replay
+
+The same saved Qwen responses support fixed-quota comparisons on the 160 BBEH evaluation prompts and the 200 ARC-Challenge test prompts. The [headline table](prospective-trial/headline-routing.md) reports task-only allocation, expected uniform within-task random routing, signed and gross ridge ordering, a local RouteLLM SW ranking adaptation, and a hindsight quota oracle. Within-task random routing at the signed router’s frozen task counts has **9.2969% expected accuracy** on BBEH. At 50% offload on ARC-Challenge, the matched expectation is **49.75%**, signed and gross ridge ordering each achieve **50.5%**, and the SW adaptation achieves **48.0%**. These retrospective comparisons are exploratory.
+
+![Accuracy by alternate-call share for six routing policies on BBEH and ARC-Challenge](prospective-trial/headline-routing.svg)
 
 ## Quickstart
 
@@ -44,7 +50,7 @@ Use Python 3.12 with the dependencies in [requirements.txt](requirements.txt).
 python verify.py
 ```
 
-This checks release hashes, runs the unit tests and synthetic fixture, and regenerates the two manuscript tables. `python verify.py --pdf` also builds the supplement when PDFLaTeX and Latin Modern are installed.
+This checks release hashes, runs the unit tests and synthetic fixture, and reproduces the two manuscript tables and the headline routing table and figure. `python verify.py --pdf` also builds the supplement when PDFLaTeX and Latin Modern are installed.
 
 **Live local trial**
 

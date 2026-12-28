@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="488" viewBox="0 0 910 488" role="img" aria-labelledby="title description">
+<title id="title">Local Qwen routing replay</title>
+<desc id="description">Accuracy by alternate-call share for six policies on BBEH and ARC-Challenge. The panels use separate accuracy scales. An accompanying Markdown table lists all accuracy values.</desc>
+<style>text{fill:#172239;font:13px sans-serif}.title{font-size:24px;font-weight:bold}.panel{font-size:16px;font-weight:bold}.axis-label{font-weight:bold}.ticks,.note{fill:#425168;font-size:12px}.grid{stroke:#dce2ea}.axis{stroke:#5d6b80;fill:none}</style>
+<rect width="910" height="488" fill="#fff"/>
+<text x="36.00" y="41.00" class="title" text-anchor="start">Local Qwen routing replay</text>
+<text x="874.00" y="40.00" class="note" text-anchor="end">Saved paired responses</text>
+<text x="66.00" y="82.00" class="panel" text-anchor="start">BBEH · 160 prompts</text>
+<text x="66.00" y="103.00" class="axis-label" text-anchor="start">Accuracy</text>
+<path d="M66 328.00h344" class="grid"/>
+<text x="57.00" y="332.00" class="ticks" text-anchor="end">8.5%</text>
+<path d="M66 284.80h344" class="grid"/>
+<text x="57.00" y="288.80" class="ticks" text-anchor="end">8.75%</text>
+<path d="M66 241.60h344" class="grid"/>
+<text x="57.00" y="245.60" class="ticks" text-anchor="end">9%</text>
+<path d="M66 198.40h344" class="grid"/>
+<text x="57.00" y="202.40" class="ticks" text-anchor="end">9.25%</text>
+<path d="M66 155.20h344" class="grid"/>
+<text x="57.00" y="159.20" class="ticks" text-anchor="end">9.5%</text>
+<path d="M66 112.00h344" class="grid"/>
+<text x="57.00" y="116.00" class="ticks" text-anchor="end">9.75%</text>
+<path d="M66 112V328h344" class="axis"/>
+<path d="M66.00 328v5" class="axis"/>
+<text x="66.00" y="350.00" class="ticks" text-anchor="middle">0%</text>
+<path d="M238.00 328v5" class="axis"/>
+<text x="238.00" y="350.00" class="ticks" text-anchor="middle">50%</text>
+<path d="M410.00 328v5" class="axis"/>
+<text x="410.00" y="350.00" class="ticks" text-anchor="middle">100%</text>
+<text x="238.00" y="371.00" class="axis-label" text-anchor="middle">Alternate-call share</text>
+<g><title>BBEH, 80/160 alternate calls, Task-only, 9.3750%</title><circle cx="238.00" cy="176.80" r="13" fill="none" stroke="#374151" stroke-width="1.8"/></g>
+<g><title>BBEH, 80/160 alternate calls, Matched random (expected), 9.2969%</title><circle cx="238.00" cy="190.30" r="11" fill="none" stroke="#126294" stroke-width="1.8"/></g>
+<g><title>BBEH, 80/160 alternate calls, Signed ridge, 8.7500%</title><circle cx="238.00" cy="284.80" r="9" fill="none" stroke="#994113" stroke-width="1.8"/></g>
+<g><title>BBEH, 80/160 alternate calls, Gross ridge ordering, 8.7500%</title><circle cx="238.00" cy="284.80" r="7" fill="none" stroke="#6843a3" stroke-width="1.8"/></g>
+<g><title>BBEH, 80/160 alternate calls, RouteLLM SW ranking adaptation, 9.3750%</title><circle cx="238.00" cy="176.80" r="5" fill="none" stroke="#006652" stroke-width="1.8"/></g>
+<g><title>BBEH, 80/160 alternate calls, Quota oracle (hindsight), 9.3750%</title><circle cx="238.00" cy="176.80" r="3" fill="none" stroke="#982f59" stroke-width="1.8"/></g>
+<text x="522.00" y="82.00" class="panel" text-anchor="start">ARC-Challenge · 200 prompts</text>
+<text x="522.00" y="103.00" class="axis-label" text-anchor="start">Accuracy</text>
+<path d="M522 328.00h344" class="grid"/>
+<text x="513.00" y="332.00" class="ticks" text-anchor="end">0%</text>
+<path d="M522 284.80h344" class="grid"/>
+<text x="513.00" y="288.80" class="ticks" text-anchor="end">20%</text>
+<path d="M522 241.60h344" class="grid"/>
+<text x="513.00" y="245.60" class="ticks" text-anchor="end">40%</text>
+<path d="M522 198.40h344" class="grid"/>
+<text x="513.00" y="202.40" class="ticks" text-anchor="end">60%</text>
+<path d="M522 155.20h344" class="grid"/>
+<text x="513.00" y="159.20" class="ticks" text-anchor="end">80%</text>
+<path d="M522 112.00h344" class="grid"/>
+<text x="513.00" y="116.00" class="ticks" text-anchor="end">100%</text>
+<path d="M522 112V328h344" class="axis"/>
+<path d="M522.00 328v5" class="axis"/>
+<text x="522.00" y="350.00" class="ticks" text-anchor="middle">0%</text>
+<path d="M556.40 328v5" class="axis"/>
+<text x="556.40" y="350.00" class="ticks" text-anchor="middle">10%</text>
+<path d="M608.00 328v5" class="axis"/>
+<text x="608.00" y="350.00" class="ticks" text-anchor="middle">25%</text>
+<path d="M694.00 328v5" class="axis"/>
+<text x="694.00" y="350.00" class="ticks" text-anchor="middle">50%</text>
+<path d="M780.00 328v5" class="axis"/>
+<text x="780.00" y="350.00" class="ticks" text-anchor="middle">75%</text>
+<path d="M831.60 328v5" class="axis"/>
+<text x="831.60" y="350.00" class="ticks" text-anchor="middle">90%</text>
+<path d="M866.00 328v5" class="axis"/>
+<text x="866.00" y="350.00" class="ticks" text-anchor="middle">100%</text>
+<text x="694.00" y="371.00" class="axis-label" text-anchor="middle">Alternate-call share</text>
+<polyline points="556.40,185.55 608.00,198.67 694.00,220.54 780.00,242.41 831.60,255.53" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="2 6"/>
+<polyline points="556.40,185.55 608.00,198.67 694.00,220.54 780.00,242.41 831.60,255.53" fill="none" stroke="#126294" stroke-width="1.6" stroke-dasharray="10 4"/>
+<polyline points="556.40,188.68 608.00,199.48 694.00,218.92 780.00,243.76 831.60,258.88" fill="none" stroke="#994113" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="556.40,187.60 608.00,205.96 694.00,218.92 780.00,242.68 831.60,255.64" fill="none" stroke="#6843a3" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polyline points="556.40,188.68 608.00,202.72 694.00,224.32 780.00,247.00 831.60,258.88" fill="none" stroke="#006652" stroke-width="1.6" stroke-dasharray="10 3 2 3"/>
+<polyline points="556.40,167.08 608.00,167.08 694.00,167.08 780.00,210.28 831.60,242.68" fill="none" stroke="#982f59" stroke-width="1.6" stroke-dasharray="3 3"/>
+<g><title>ARC-Challenge, 20/200 alternate calls, Task-only, 65.9500%</title><circle cx="556.40" cy="185.55" r="13" fill="none" stroke="#374151" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 50/200 alternate calls, Task-only, 59.8750%</title><circle cx="608.00" cy="198.67" r="13" fill="none" stroke="#374151" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 100/200 alternate calls, Task-only, 49.7500%</title><circle cx="694.00" cy="220.54" r="13" fill="none" stroke="#374151" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 150/200 alternate calls, Task-only, 39.6250%</title><circle cx="780.00" cy="242.41" r="13" fill="none" stroke="#374151" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 180/200 alternate calls, Task-only, 33.5500%</title><circle cx="831.60" cy="255.53" r="13" fill="none" stroke="#374151" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 20/200 alternate calls, Matched random (expected), 65.9500%</title><circle cx="556.40" cy="185.55" r="11" fill="none" stroke="#126294" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 50/200 alternate calls, Matched random (expected), 59.8750%</title><circle cx="608.00" cy="198.67" r="11" fill="none" stroke="#126294" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 100/200 alternate calls, Matched random (expected), 49.7500%</title><circle cx="694.00" cy="220.54" r="11" fill="none" stroke="#126294" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 150/200 alternate calls, Matched random (expected), 39.6250%</title><circle cx="780.00" cy="242.41" r="11" fill="none" stroke="#126294" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 180/200 alternate calls, Matched random (expected), 33.5500%</title><circle cx="831.60" cy="255.53" r="11" fill="none" stroke="#126294" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 20/200 alternate calls, Signed ridge, 64.5000%</title><circle cx="556.40" cy="188.68" r="9" fill="none" stroke="#994113" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 50/200 alternate calls, Signed ridge, 59.5000%</title><circle cx="608.00" cy="199.48" r="9" fill="none" stroke="#994113" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 100/200 alternate calls, Signed ridge, 50.5000%</title><circle cx="694.00" cy="218.92" r="9" fill="none" stroke="#994113" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 150/200 alternate calls, Signed ridge, 39.0000%</title><circle cx="780.00" cy="243.76" r="9" fill="none" stroke="#994113" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 180/200 alternate calls, Signed ridge, 32.0000%</title><circle cx="831.60" cy="258.88" r="9" fill="none" stroke="#994113" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 20/200 alternate calls, Gross ridge ordering, 65.0000%</title><circle cx="556.40" cy="187.60" r="7" fill="none" stroke="#6843a3" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 50/200 alternate calls, Gross ridge ordering, 56.5000%</title><circle cx="608.00" cy="205.96" r="7" fill="none" stroke="#6843a3" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 100/200 alternate calls, Gross ridge ordering, 50.5000%</title><circle cx="694.00" cy="218.92" r="7" fill="none" stroke="#6843a3" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 150/200 alternate calls, Gross ridge ordering, 39.5000%</title><circle cx="780.00" cy="242.68" r="7" fill="none" stroke="#6843a3" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 180/200 alternate calls, Gross ridge ordering, 33.5000%</title><circle cx="831.60" cy="255.64" r="7" fill="none" stroke="#6843a3" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 20/200 alternate calls, RouteLLM SW ranking adaptation, 64.5000%</title><circle cx="556.40" cy="188.68" r="5" fill="none" stroke="#006652" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 50/200 alternate calls, RouteLLM SW ranking adaptation, 58.0000%</title><circle cx="608.00" cy="202.72" r="5" fill="none" stroke="#006652" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 100/200 alternate calls, RouteLLM SW ranking adaptation, 48.0000%</title><circle cx="694.00" cy="224.32" r="5" fill="none" stroke="#006652" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 150/200 alternate calls, RouteLLM SW ranking adaptation, 37.5000%</title><circle cx="780.00" cy="247.00" r="5" fill="none" stroke="#006652" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 180/200 alternate calls, RouteLLM SW ranking adaptation, 32.0000%</title><circle cx="831.60" cy="258.88" r="5" fill="none" stroke="#006652" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 20/200 alternate calls, Quota oracle (hindsight), 74.5000%</title><circle cx="556.40" cy="167.08" r="3" fill="none" stroke="#982f59" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 50/200 alternate calls, Quota oracle (hindsight), 74.5000%</title><circle cx="608.00" cy="167.08" r="3" fill="none" stroke="#982f59" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 100/200 alternate calls, Quota oracle (hindsight), 74.5000%</title><circle cx="694.00" cy="167.08" r="3" fill="none" stroke="#982f59" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 150/200 alternate calls, Quota oracle (hindsight), 54.5000%</title><circle cx="780.00" cy="210.28" r="3" fill="none" stroke="#982f59" stroke-width="1.8"/></g>
+<g><title>ARC-Challenge, 180/200 alternate calls, Quota oracle (hindsight), 39.5000%</title><circle cx="831.60" cy="242.68" r="3" fill="none" stroke="#982f59" stroke-width="1.8"/></g>
+<path d="M39 405h34" stroke="#374151" stroke-dasharray="2 6"/>
+<g><title>Task-only</title><circle cx="56.00" cy="405.00" r="13" fill="none" stroke="#374151" stroke-width="1.8"/></g>
+<text x="81.00" y="409.00" class="" text-anchor="start">Task-only</text>
+<path d="M331 405h34" stroke="#126294" stroke-dasharray="10 4"/>
+<g><title>Matched random (expected)</title><circle cx="348.00" cy="405.00" r="11" fill="none" stroke="#126294" stroke-width="1.8"/></g>
+<text x="373.00" y="409.00" class="" text-anchor="start">Matched random (expected)</text>
+<path d="M623 405h34" stroke="#994113" stroke-dasharray="none"/>
+<g><title>Signed ridge</title><circle cx="640.00" cy="405.00" r="9" fill="none" stroke="#994113" stroke-width="1.8"/></g>
+<text x="665.00" y="409.00" class="" text-anchor="start">Signed ridge</text>
+<path d="M39 439h34" stroke="#6843a3" stroke-dasharray="6 4"/>
+<g><title>Gross ridge ordering</title><circle cx="56.00" cy="439.00" r="7" fill="none" stroke="#6843a3" stroke-width="1.8"/></g>
+<text x="81.00" y="443.00" class="" text-anchor="start">Gross ridge ordering</text>
+<path d="M331 439h34" stroke="#006652" stroke-dasharray="10 3 2 3"/>
+<g><title>RouteLLM SW ranking adaptation</title><circle cx="348.00" cy="439.00" r="5" fill="none" stroke="#006652" stroke-width="1.8"/></g>
+<text x="373.00" y="443.00" class="" text-anchor="start">RouteLLM SW ranking adaptation</text>
+<path d="M623 439h34" stroke="#982f59" stroke-dasharray="3 3"/>
+<g><title>Quota oracle (hindsight)</title><circle cx="640.00" cy="439.00" r="3" fill="none" stroke="#982f59" stroke-width="1.8"/></g>
+<text x="665.00" y="443.00" class="" text-anchor="start">Quota oracle (hindsight)</text>
+<text x="36.00" y="473.00" class="note" text-anchor="start">Accuracy scales differ by cohort. Concentric markers show coincident values.</text>
+</svg>

@@ -57,6 +57,16 @@ The full run uses 160 training questions for development, 40 additional validati
 
 Normalized ARC-Challenge question stems match RouterBench for 6 of 1,119 train rows, 298 of 299 validation rows, and 1,172 of 1,172 test rows. The local measurements use an existing benchmark and newly generated responses. [Historical benchmark source](https://github.com/withmartian/routerbench)
 
+## Reproduce the headline comparison
+
+From the repository root, run the generator against the bundled BBEH and ARC-Challenge aggregate replays.
+
+```sh
+python prospective-trial/headline_figure.py --output-dir /tmp/routing-headline
+```
+
+The [table](headline-routing.md) and [figure](headline-routing.svg) use the same accuracy points. The verifier regenerates both in a fresh directory and compares them byte for byte. This step needs only the two bundled JSON reports.
+
 ## Prepare a Gemini Pro/Flash collection
 
 The collector uses Gemini Developer API text requests to `gemini-3.1-pro-preview` and `gemini-3.8-flash`. Start with a disjoint pilot manifest with columns `prompt_id,task,prompt` and one unique ID per row. Include the answer-format instruction in `prompt` and keep grading targets in a separate local file. Freeze source and grading rules separately from this collection script. [Google model catalog](https://aistudio.google.com/docs/models)
@@ -80,13 +90,70 @@ python prospective-trial/gemini_replay.py --run research/data/bbeh/gemini-trial
 
 This validates receipts and applies the frozen Qwen routing choices to the saved Gemini pair. It reports realized paired collection usage and counterfactual selected call estimates from the registered rates. Gemini endpoint performance, routing transfer, and actual provider invoices answer different questions.
 
-## Register the design
+## Plan a fixed-quota confirmation
+
+Verify that the prompt manifests are disjoint with the split audit below before scoring the pilot. The sizing command accepts a scores-only pilot manifest and checks for overlapping IDs. Score the pilot with the single frozen learned router and collect paired binary grades. The score CSV has `prompt_id,task,candidate_score` columns. The grades JSON maps each pilot ID to an object with integer `reference` and `alternate` grades. From the repository root, screen within-task score predictability and compare candidate evaluation sizes.
+
+```sh
+python prospective-trial/pilot_sizing.py --pilot-scores pilot-scores.csv \
+  --pilot-grades pilot-grades.json --development development.csv \
+  --evaluation evaluation.csv --sizes 100 200 400 --quota 1/2
+```
+
+Each size applies per task. Use `--designs` for a JSON list of candidate task maps with explicit integer `n` and `alternate_calls` per task. The planner resamples whole paired prompts within task and compares the frozen ranking rule with expected uniform within-task random routing at the same integer quotas. The default planning targets are a +2 percentage-point effect, a 1.5-point interval half-width, and 80% power. Review the pilot signal and planning assumptions before freezing the evaluation design. Overlapping splits do not provide independent planning replicates.
+
+## Audit split integrity and freeze the comparison
+
+Run the cross-split audit on prompt manifests before finalizing a design. It records canonical exact matches and character-trigram similarity flags for review. Use `--archived arc` or `--archived bbeh` with `audit` to reconstruct the pinned local cohorts when their source data is staged.
+
+```sh
+python prospective-trial/split_audit.py audit \
+  --split development=development.csv --split pilot=pilot.csv --split evaluation=evaluation.csv
+```
+
+The companion lock rejects overlapping IDs and exact normalized prompt matches. It records cross-split near matches for review, pins artifact hashes, and freezes each evaluation prompt’s endpoint selection. Use this plan structure with the actual versions, task names, sample sizes, and quotas. Each artifact path is relative to the plan. Replace the digest placeholders with the corresponding SHA-256 values.
+
+```json
+{
+  "trial_id": "routing-confirmation-v1",
+  "endpoint_versions": {"reference": "reference-revision", "alternate": "alternate-revision"},
+  "grader_version": "grader-revision",
+  "score_column": "candidate_score",
+  "score_direction": "lower",
+  "tasks": {"task_name": {"n": 400, "alternate_calls": 200}},
+  "artifacts": {
+    "ranker": {"path": "ranker.json", "sha256": "<ranker digest>"},
+    "grader": {"path": "grader.py", "sha256": "<grader digest>"},
+    "runner": {"path": "runner.py", "sha256": "<runner digest>"},
+    "sampling": {"path": "sampling.json", "sha256": "<sampling digest>"}
+  }
+}
+```
+
+```sh
+python prospective-trial/split_audit.py freeze confirmatory-plan.json confirmatory-lock.json \
+  --split development=development.csv --split pilot=pilot.csv --split evaluation=evaluation.csv
+python prospective-trial/split_audit.py check confirmatory-plan.json confirmatory-lock.json \
+  --expected-sha256 REGISTERED_DIGEST \
+  --split development=development.csv --split pilot=pilot.csv --split evaluation=evaluation.csv
+```
+
+Register the lock digest before dispatch. After collecting and grading both endpoints on every evaluation prompt, compute the learned policy’s gain over expected uniform within-task random routing at the same quotas. The command reports the exact random-allocation variance conditional on the fixed evaluation cohort. The pilot planner resamples paired prompts to estimate precision and power.
+
+```sh
+python prospective-trial/routing_comparison.py --lock confirmatory-lock.json \
+  --lock-sha256 REGISTERED_DIGEST --manifest evaluation.csv --grades evaluation-grades.json
+```
+
+Use `--assignment incumbent` for a legacy multi-policy lock when `incumbent` identifies the historical policy you want to analyze.
+
+## Register the legacy paired-audit design
 
 1. Choose a named fresh source and eligibility rule with the necessary authorization. Record dates, source revisions, selection and exclusions. Check against the recoverable historical archives. The old v4 inventory could not be recovered, so disclose unknown overlap unless you can supply it. Use the human or semantic checks in [FRESHNESS.md](FRESHNESS.md) before locking. The tool checks normalized exact matches only.
 2. Freeze a single candidate, incumbent, endpoint pair with exact versions, task weights, task loss margin, batch size, audit count per task, and exact offload fraction. Freeze judge instructions and runner configuration, including decoding, retry and failure policy. Use pilot outcomes separate from evaluation to design the audit. The sample planner shows scenario-dependent pass rates, not a deployment guarantee. Freeze one audit size and make one primary decision.
 3. Set two budgets if testing costs. `budget_micros` is a per-policy replay cap. `collection_budget_micros` covers the actual paired shadow trial. Provide validated endpoint reservations and `collection_overhead_reserve_micros` for routing, scoring, retry or other expenses as applicable. Providers must independently enforce actual authorization and limits.
 
-## Freeze the cohort
+### Freeze the legacy cohort
 
 Prepare `plan.json` with the fields shown by the demo. Set `synthetic=false` for real data. `artifacts` maps names to paths relative to the plan. Supply the actual frozen ranking code and metadata, runner configuration, judge and sampling materials, and pricing rules if testing costs. The manifest includes `prompt_id,task,source_id,prompt,incumbent_score,candidate_score`. Smaller scores route to the alternate first. Generate scores with frozen rankers that cannot access fresh outcomes. When comparing costs, add the reserve columns documented in [SCHEMA.md](SCHEMA.md). Put one canonical normalized prompt hash per line in the historical index.
 
@@ -97,7 +164,7 @@ python trial.py freeze --plan plan.json --manifest manifest.csv \
 
 Save the printed lock SHA-256 in a timestamped, access-controlled or immutable project record before gathering outcomes. Keep the cohort manifest and all hashed artifacts, verify them against the lock before dispatch, and retain evidence of the data cutoffs and scorer provenance. A local hash alone does not establish when a file was frozen. A production runner or authorized collector must enforce privacy, billing and timing. The script only creates records.
 
-## Collect, blind and analyze
+### Collect, blind and analyze the legacy audit
 
 Collect both endpoint responses for every registered prompt without exposing audit membership to collectors. Record terminal receipts with the actual endpoint versions and digest of raw response (for successful requests). Treat terminal failures as incorrect and retain them in the denominator. The primary audit subset is fixed with outcome-independent random sampling without replacement. Transfer its prompt IDs to a separate evaluator. Shuffle and blind endpoint identities and model outputs for human judging. Retain the key and judge decisions separately before revealing the mapping. Assigning scores, meter readings, or changing audit rows after viewing comparative outcomes invalidates the protocol.
 
@@ -108,7 +175,7 @@ python trial.py analyze --lock frozen/lock.json --sha256 THE_REGISTERED_SHA256 \
 
 Omit `--costs` when the preregistration elects accuracy-only evaluation. The audit must score every selected disagreement exactly once. Complete receipts cover both endpoints on all rows. Changing the toolchain or registered endpoint versions and dropping failed rows stops analysis.
 
-## Read the decision
+### Read the legacy audit decision
 
 - **Accuracy:** Separate exact hypergeometric bounds on wins and losses provide simultaneous lower bounds for all task-level accuracy contrasts. Pooled gain uses the preset weights. The pooled lower bound must be strictly positive and every task lower bound must meet its loss margin. Task denominators are all registered prompts. This is inference over random audits of fixed paired outcomes. Exact batch selection creates dependence, so the primary analysis avoids IID prompt testing. The alternate IID estimator in `inference.py` is available only for a separately justified, frozen per-prompt design.
 - **Money:** Both replayed bills and reservations must fit the preregistered per-policy cap, candidate replay cannot cost more than incumbent, and measured paired collection must fit its separate cap. Replayed policy charges, estimated reserves and actual trial costs are distinct. `hard_cap_enforced=false` is intentional. The tool validates submitted ledgers and cannot verify provider invoices or stop an API request.

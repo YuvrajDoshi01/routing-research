@@ -46,6 +46,14 @@ def verify(build_pdf=False):
                 raise ValueError(f"Table was not generated: {table.name}")
             if generated.read_bytes() != (ROOT / "research" / table).read_bytes():
                 raise ValueError(f"Table did not reproduce: {table.name}")
+        headline = work / "headline"
+        run(trial, sys.executable, "-B", "headline_figure.py", "--output-dir", str(headline))
+        for name in ("headline-routing.md", "headline-routing.svg"):
+            generated = headline / name
+            if not generated.is_file():
+                raise ValueError(f"Headline artifact was not generated: {name}")
+            if generated.read_bytes() != (ROOT / "prospective-trial" / name).read_bytes():
+                raise ValueError(f"Headline artifact did not reproduce: {name}")
         run(trial, sys.executable, "-B", "demo.py", str(work / "demo"))
         if build_pdf:
             pdf = research / "defense.pdf"

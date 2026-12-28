@@ -7,8 +7,10 @@ import json
 import math
 from pathlib import Path
 
+import arc_trial
 import bbeh_replay as stats
 import local_endpoint as endpoint
+import routing_comparison as ranking
 
 DEFAULT_RUN = endpoint.ROOT / "research/data/arc-challenge/trial"
 TASK = "arc_challenge"
@@ -169,6 +171,19 @@ def replay(folder):
     stats.validate_grades(grades, keys)
     calls, missing_usage = read_eval_outcomes(folder, rows, registration, locks[PRIMARY_QUOTA], grades)
     weights = {TASK: 1}
+    development = arc_trial.load_cohort()[0]["development"]
+    dev_grades = stats.read_json(folder / "development-grades.json")
+    dev_ids = {row["prompt_id"] for row in development}
+    stats.validate_grades(dev_grades, dev_ids)
+    rankers_path = folder / "rankers.json"
+    ranker_digest = endpoint.file_digest(rankers_path)
+    if any(lock["artifacts"]["rankers"]["sha256"] != ranker_digest for lock in locks.values()):
+        raise ValueError("Frozen ARC ranker digest mismatch")
+    if set(stats.read_json(rankers_path)[TASK]["development_prompt_ids"]) != dev_ids:
+        raise ValueError("Frozen ARC ranker development IDs differ from the pinned cohort")
+    development_gains = ranking.development_task_gains(development, dev_grades)
+    sw_scores = ranking.routellm_scores(development, dev_grades, rows)
+    ranking_results = []
 
     def summarize_selection(selection):
         result = stats.summarize(selection, rows, grades, calls, weights)
@@ -198,6 +213,9 @@ def replay(folder):
 
     for percent, lock in locks.items():
         quota = lock["alternate_calls"]
+        ranking_results.append(
+            ranking.quota_comparison(rows, grades, weights, lock["assignments"], development_gains, sw_scores)
+        )
         signed, gross = (lock["assignments"][policy] for policy in ("incumbent", "candidate"))
         policies = {}
         for name, selection in (("signed", signed), ("gross", gross)):
@@ -244,6 +262,7 @@ def replay(folder):
         "measured_evaluation_calls": sum(len(pair) for pair in calls.values()),
         "paired_endpoint_correctness": endpoint_outcomes(grades),
         "bootstrap": {"draws": stats.BOOTSTRAP_DRAWS, "seed": stats.SEED},
+        "ranking_comparison": ranking.comparison_report(ranking_results, development_gains),
         "always_reference": baseline,
         "always_alternate": {
             **all_alternate, **endpoint_resources(all_alternate, baseline),
